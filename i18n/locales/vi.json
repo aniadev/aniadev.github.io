@@ -1,64 +1,90 @@
 {
   "meta": {
-    "role": "Kỹ sư Blockchain & AI Agent",
-    "tagline": "Xây dựng và mổ xẻ hệ thống trên Cardano, EVM và AI Agent."
+    "role": "Kỹ sư Layer 2 & AI Agent",
+    "tagline": "Phạm Hải (Ania) làm Layer 2 trên Cardano, viết SDK cho ví và game chạy trên Hydra, dựng AI Agent tự chủ. Có thêm ghi chép về bảo mật, giao thức và AI."
   },
   "nav": {
     "writing": "Bài viết",
     "projects": "Dự án",
     "about": "Giới thiệu",
-    "home": "Trang chủ"
+    "home": "Trang chủ",
+    "main": "Điều hướng chính"
+  },
+  "street": {
+    "type": "Phố",
+    "street": "Phố {name}",
+    "lane": "Ngõ {name}",
+    "number": "Số {n}"
   },
   "actions": {
-    "readMore": "Đọc tiếp",
-    "allWriting": "Xem tất cả bài viết",
-    "viewProject": "Repo",
-    "viewSource": "Mã nguồn",
-    "backToWriting": "Quay lại bài viết",
-    "toggleTheme": "Đổi giao diện",
-    "download": "Tải CV"
+    "allWriting": "Tất cả bài viết",
+    "allProjects": "Tất cả dự án",
+    "contact": "Liên hệ làm việc",
+    "backToWriting": "Về trang Bài viết",
+    "toggleTheme": "Đổi giao diện ngày / đêm",
+    "language": "Ngôn ngữ",
+    "viewRepo": "Mở repo",
+    "moreAbout": "Xem thêm về tôi"
   },
   "home": {
-    "ledger": "Hồ sơ",
-    "position": "Vị trí",
-    "focus": "Trọng tâm",
-    "based": "Địa điểm",
-    "writes": "Viết về",
-    "location": "Hà Nội, Việt Nam",
-    "intro": "Tôi là Ania. Tôi xây hệ thống on-chain trên Cardano và EVM, nghiên cứu AI agent, và thích mổ xẻ các vụ tấn công bảo mật. Mỗi phân tích ở đây đều có một bản dễ hiểu cho người không làm kỹ thuật.",
-    "featuredWriting": "Bài viết chọn lọc",
-    "focusAreas": "Lĩnh vực trọng tâm",
-    "elsewhere": "Nơi khác"
+    "lead": "Blockchain Web3 Engineer {'|'} AI-Agent Researcher {'|'} Scientist",
+    "houses": "Dự án nổi bật",
+    "journeyTitle": "Từ chu trình lạnh đến Layer 2",
+    "methodTitle": "Viết spec trước, rồi mới viết code",
+    "methodLead": "Làm cho khách hàng hay giao việc cho AI Agent của mình, tôi đều đi theo bốn bước này.",
+    "writingTitle": "Bài viết chọn lọc",
+    "writingLead": "Tôi viết về bảo mật, giao thức và AI Agent. Bài phân tích nào cũng có thêm một bản dễ hiểu cho người không làm kỹ thuật.",
+    "contactTitle": "Đang cần làm Layer 2 hay AI Agent?",
+    "contactBody": "Gửi email cho tôi vài dòng: đang làm gì, muốn đạt được gì, cần xong khi nào. Muốn xem code trước thì ghé GitHub."
   },
   "writing": {
     "title": "Bài viết",
-    "lead": "Các bài phân tích bảo mật chuyên sâu và bài viết kỹ thuật về giao thức. Nội dung đào sâu, giàu chi tiết kỹ thuật, viết bằng ngôn ngữ gốc của từng dự án.",
+    "lead": "Mổ xẻ các vụ tấn công, ghi chép về giao thức, AI Agent và kỹ thuật. Bài nào viết bằng tiếng Việt hay tiếng Anh thì để nguyên ngôn ngữ đó, không dịch.",
     "all": "Tất cả",
-    "empty": "Chưa có bài viết nào bằng ngôn ngữ này.",
-    "translationNote": "Bài viết này viết bằng {lang}.",
+    "empty": "Không tìm thấy bài nào phù hợp.",
+    "translationNote": "Bài này viết bằng {lang}.",
     "toc": "Mục lục",
-    "publishedOn": "Đăng ngày",
-    "filedUnder": "Chủ đề",
     "readingTime": "{n} phút đọc",
-    "search": "Tìm bài viết...",
+    "search": "Tìm bài viết",
+    "count": "{n} bài",
     "credits": {
-      "content": "Nội dung và kiểm duyệt",
+      "content": "Nội dung và biên tập",
       "writer": "Viết bài"
     }
   },
   "projects": {
     "title": "Dự án",
-    "lead": "Các công cụ mã nguồn mở và sản phẩm blockchain thực tế. Tổng hợp một số dự án và repo tiêu biểu.",
-    "stars": "sao"
+    "lead": "Đánh số theo thứ tự ưu tiên: Hydra trước, đến AI Agent, sau cùng là công cụ mã nguồn mở.",
+    "stars": "sao",
+    "private": "Mã nguồn đóng"
   },
   "about": {
     "title": "Giới thiệu",
-    "lead": "Kỹ sư phần mềm tập trung vào blockchain và AI Agent. Tôi chú trọng xây dựng những hệ thống luôn chạy đúng ngay cả khi bị tấn công, và giữ niềm tò mò bền bỉ với khoa học cơ bản: vật lý, hoá học, sự sống, vũ trụ.",
+    "street": "Ania",
+    "lead": "Tôi là kỹ sư phần mềm, làm blockchain và AI Agent. Thứ tôi để ý nhất là hệ thống có còn chạy đúng khi bị tấn công hay không. Ngoài công việc, tôi vẫn tò mò về khoa học cơ bản: vật lý, hóa học, sự sống, vũ trụ.",
+    "journey": "Chặng đường",
+    "method": "Cách làm việc",
     "experience": "Kinh nghiệm",
     "stack": "Công nghệ",
-    "credentials": "Học vấn & Chứng chỉ",
-    "writing": "Bài viết",
-    "contact": "Liên hệ"
+    "credentials": "Học vấn & chứng chỉ",
+    "contact": "Liên hệ",
+    "portraitAlt": "Ảnh chân dung Phạm Hải",
+    "room": {
+      "title": "Điều khiển phòng mô phỏng",
+      "temp": "Phòng",
+      "ac": "Máy lạnh",
+      "fan": "Quạt",
+      "heater": "Lò sưởi",
+      "window": "Cửa sổ",
+      "on": "Bật",
+      "off": "Tắt",
+      "level": "Mức {n}",
+      "colder": "Giảm nhiệt độ máy lạnh",
+      "warmer": "Tăng nhiệt độ máy lạnh",
+      "outdoor": "Ngoài trời {n}°C",
+      "cooling": "Đang lạnh {n}%",
+      "holding": "Đã đạt"
+    }
   },
   "kind": {
     "security": "Bảo mật",
@@ -68,7 +94,14 @@
     "note": "Ghi chú"
   },
   "footer": {
-    "built": "Xây dựng với Nuxt & Nuxt Content. Kiểu chữ: Space Grotesk, Inter, JetBrains Mono.",
-    "rights": "Toàn bộ quan điểm là của riêng tác giả."
+    "close": "Hẹn gặp ở số nhà tiếp theo.",
+    "built": "Dựng bằng Nuxt và Nuxt Content. Kiểu chữ: Big Shoulders, Be Vietnam Pro, JetBrains Mono.",
+    "rights": "Quan điểm trên trang là của riêng tôi."
+  },
+  "error": {
+    "notFound": "Không có số nhà này",
+    "notFoundBody": "Địa chỉ này không có trên phố. Có thể trang đã đổi đường dẫn.",
+    "other": "Trang vừa gặp lỗi",
+    "back": "Về đầu phố"
   }
 }

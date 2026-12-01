@@ -5,8 +5,8 @@ const { t } = useI18n()
 const route = useRoute()
 
 const nav = computed(() => [
-  { to: '/writing', label: t('nav.writing') },
   { to: '/projects', label: t('nav.projects') },
+  { to: '/writing', label: t('nav.writing') },
   { to: '/about', label: t('nav.about') },
 ])
 
@@ -16,35 +16,57 @@ function isActive(to: string) {
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 border-b border-hairline bg-background/80 backdrop-blur-md">
-    <div class="mx-auto flex h-14 w-full max-w-[74rem] items-center justify-between px-6 md:px-10">
-      <NuxtLink to="/" class="group flex items-baseline gap-2.5" :aria-label="author.name">
-        <span class="font-display text-[0.95rem] font-semibold tracking-tightish">{{ author.name }}</span>
-        <span class="hidden font-mono text-[0.625rem] uppercase tracking-[0.14em] text-muted-foreground sm:inline">
-          {{ author.handle }}
+  <header class="site-header sticky top-0 z-40">
+    <div class="wrap flex h-16 items-center justify-between gap-3">
+      <NuxtLink to="/" class="swing-host flex items-center gap-3" :aria-label="`${author.streetName} · ${t('nav.home')}`">
+        <span class="swing inline-flex"><HouseNumber n="A" size="sm" /></span>
+        <span class="hidden flex-col leading-none sm:flex">
+          <span class="font-display text-[1.35rem] font-extrabold uppercase tracking-[0.05em]">{{ author.streetName }}</span>
+          <span class="mt-1 font-mono text-[0.68rem] text-ink-soft">{{ author.handle }}</span>
         </span>
       </NuxtLink>
 
-      <nav class="flex items-center gap-1 sm:gap-2">
+      <nav class="flex items-center gap-0.5 sm:gap-3" :aria-label="t('nav.main')">
         <NuxtLink
           v-for="item in nav"
           :key="item.to"
           :to="item.to"
-          class="relative px-2.5 py-1.5 text-sm transition-colors sm:px-3"
-          :class="isActive(item.to) ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'"
+          class="nav-link whitespace-nowrap px-1 py-2 font-display text-[1rem] font-extrabold uppercase tracking-[0.07em] sm:px-2 sm:text-[1.15rem]"
+          :class="isActive(item.to) && 'nav-link--active'"
+          :aria-current="isActive(item.to) ? 'page' : undefined"
         >
           {{ item.label }}
-          <span
-            v-if="isActive(item.to)"
-            class="absolute inset-x-2.5 -bottom-px h-px bg-signal sm:inset-x-3"
-            aria-hidden="true"
-          />
         </NuxtLink>
-
-        <span class="mx-1 hidden h-4 w-px bg-border sm:inline-block" aria-hidden="true" />
-        <LangSwitch class="hidden sm:flex" />
+        <span class="mx-1 hidden h-5 w-px bg-[var(--border)] sm:inline-block" aria-hidden="true" />
+        <LangSwitch />
         <ThemeToggle />
       </nav>
     </div>
   </header>
 </template>
+
+<style scoped>
+.site-header {
+  background-color: var(--color-wall);
+  background-image: var(--wall-texture);
+  border-bottom: 1px solid var(--hairline);
+}
+.nav-link {
+  color: var(--color-ink-soft);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.35em;
+  text-decoration-color: transparent;
+  transition:
+    color 0.2s,
+    text-decoration-color 0.2s;
+}
+.nav-link:hover {
+  color: var(--color-ink);
+  text-decoration-color: color-mix(in srgb, var(--color-ink) 30%, transparent);
+}
+.nav-link--active {
+  color: var(--color-ink);
+  text-decoration-color: var(--color-ink);
+}
+</style>

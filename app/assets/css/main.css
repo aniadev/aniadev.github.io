@@ -4,30 +4,52 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
-  Phạm Hải - personal site design tokens.
-  Swiss-minimal: off-white paper, near-black ink, one ultramarine signal accent,
-  a functional red reserved for security-tagged writing. Three faces:
-  Space Grotesk (display, restrained) · Inter (body) · JetBrains Mono (ledger metadata / code).
+  Phạm Hải - "Biển số nhà Hà Nội".
+  The site is one Hanoi street: a lime-washed ochre wall carries the page, cobalt enamel plates
+  (white keyline, rivets) carry names, numbers and actions, white enamel panels carry long reading.
+  Night (dark mode) is the same street after dark: the wall sinks into shadow, only the plates
+  stay lit. One plate template everywhere; the repetition is the ruler.
+  Faces: Big Shoulders (plate lettering, display optical size) · Be Vietnam Pro (reading) · JetBrains Mono
+  (addresses, dates, figures, code - never as costume).
 */
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Big Shoulders', 'Be Vietnam Pro', ui-sans-serif, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
-  /* Signal + semantic tokens outside shadcn's managed set. */
-  --color-signal: #2647ff; /* lone accent: links, active markers, focus */
-  --color-signal-soft: #eef0ff;
-  --color-security: #d4342c; /* forensic red - security post-mortems only */
-  --color-security-soft: #fdecea;
-  --color-protocol: #0f766e; /* teal - protocol/scaling essays */
-  --color-engineering: #7c5cff; /* violet - engineering notes */
-  --color-ai: #b45309; /* amber - AI agent research */
+  /* World colours. Day values; night overrides live under .dark. */
+  --color-wall: #dca63e; /* Hà Nội lime-wash ochre */
+  --color-wall-deep: #c8912c; /* wall in shade: curbs, recesses */
+  --color-ink: #231a0c; /* lettering painted on the wall */
+  --color-ink-soft: #4a3513; /* secondary text on the wall (tinted from the wall, never gray) */
+  --color-enamel: #1b3f95; /* cobalt enamel plate */
+  --color-enamel-deep: #142f72;
+  --color-enamel-ink: #f3efe3; /* white enamel lettering */
+  --color-enamel-soft: #c9d2ea; /* secondary lettering on a plate */
+  --color-panel: #f4f0e6; /* white enamel reading panel */
+  --color-panel-ink: #231a0c;
+  --color-panel-soft: #6b5a3c;
+  --color-panel-line: #e2d9c4;
+  --color-shutter: #2f5d4b; /* green shutter */
+  --color-shutter-plate: #2f5d4b; /* green enamel plate (stays deep at night) */
+  --color-rust: #a3261b; /* red enamel: security plates only */
 
+  /* Writing kinds = enamel colours of small tag plates. */
+  --color-security: #a3261b;
+  --color-protocol: #2f5d4b;
+  --color-engineering: #1b3f95;
+  --color-ai: #8a5a12;
+  --color-note: #5b4a2e; /* wall-ink enamel for notes */
+  --color-signal: #1b3f95;
+  --color-signal-soft: rgba(27, 63, 149, 0.08);
+  --color-security-soft: rgba(163, 38, 27, 0.07);
+
+  --tracking-plate: 0.06em;
   --tracking-tightish: -0.011em;
-  --tracking-display: -0.022em;
+  --tracking-display: -0.01em;
 }
 
-/* Design-token → Tailwind utility bridge (bg-background, text-muted-foreground, border-border…). */
+/* Design-token → Tailwind utility bridge kept for the shadcn ui/** primitives. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -50,65 +72,92 @@
   --color-ring: var(--ring);
   --color-hairline: var(--hairline);
 
-  --radius-sm: calc(var(--radius) - 3px);
-  --radius-md: calc(var(--radius) - 1px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
 }
 
 :root {
-  --radius: 0.375rem;
+  --radius: 0.75rem;
 
-  --background: #fcfcfb;
-  --foreground: #0b0b0c;
-  --card: #ffffff;
-  --card-foreground: #0b0b0c;
-  --popover: #ffffff;
-  --popover-foreground: #0b0b0c;
-  --primary: #111114;
-  --primary-foreground: #fbfbf9;
-  --secondary: #f3f3f1;
-  --secondary-foreground: #1a1a1c;
-  --muted: #f3f3f1;
-  --muted-foreground: #6a6a70;
-  --accent: #f3f3f1;
-  --accent-foreground: #111114;
-  --destructive: #d4342c;
-  --destructive-foreground: #ffffff;
-  --border: #e6e6e2;
-  --hairline: #ececea;
-  --input: #e2e2de;
-  --ring: #2647ff;
+  /* About page CFD backdrop: cold supply air and warm air, painted over the wall. */
+  --thermal-cold: #1f5fb8;
+  --thermal-hot: #c23a28;
+  --thermal-alpha: 0.55;
+  --thermal-flow-opacity: 0.65;
+  --thermal-formula-opacity: 0.14;
+
+  --background: var(--color-wall);
+  --foreground: var(--color-ink);
+  --card: var(--color-panel);
+  --card-foreground: var(--color-panel-ink);
+  --popover: var(--color-panel);
+  --popover-foreground: var(--color-panel-ink);
+  --primary: var(--color-enamel);
+  --primary-foreground: var(--color-enamel-ink);
+  --secondary: var(--color-panel);
+  --secondary-foreground: var(--color-ink);
+  --muted: #eadfc8;
+  --muted-foreground: var(--color-ink-soft);
+  --accent: rgba(35, 26, 12, 0.06);
+  --accent-foreground: var(--color-ink);
+  --destructive: var(--color-rust);
+  --destructive-foreground: #fff;
+  --border: rgba(35, 26, 12, 0.22);
+  --hairline: rgba(35, 26, 12, 0.14);
+  --input: rgba(35, 26, 12, 0.3);
+  --ring: var(--color-ink);
+
+  /* Lime-wash: a fine grain that tiles, plus one sheet of slow blotches pinned to the viewport
+     (a single non-repeating layer, so it never shows a tile seam). Both from the wall's pigment. */
+  --wall-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38 0 0 0 0 .24 0 0 0 0 .05 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --wall-wash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000' preserveAspectRatio='xMidYMid slice'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0035 .005' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .93 0 0 0 0 .75 0 0 0 .38 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
 }
 
 .dark {
-  --background: #0a0a0b;
-  --foreground: #ededec;
-  --card: #101012;
-  --card-foreground: #ededec;
-  --popover: #121214;
-  --popover-foreground: #ededec;
-  --primary: #ededec;
-  --primary-foreground: #0a0a0b;
-  --secondary: #1a1a1d;
-  --secondary-foreground: #ededec;
-  --muted: #161618;
-  --muted-foreground: #9b9ba2;
-  --accent: #1a1a1d;
-  --accent-foreground: #ededec;
-  --destructive: #f26158;
-  --destructive-foreground: #0a0a0b;
-  --border: rgba(255, 255, 255, 0.1);
-  --hairline: rgba(255, 255, 255, 0.07);
-  --input: rgba(255, 255, 255, 0.14);
-  --ring: #6e8bff;
+  /* Night street: the wall sinks into shadow, the plates stay lit. */
+  --color-wall: #18130b;
+  --color-wall-deep: #100c06;
+  --color-ink: #ecdfc4;
+  --color-ink-soft: #b9a785;
+  --color-enamel: #2a4fb0;
+  --color-enamel-deep: #1d3c8c;
+  --color-enamel-ink: #f6f2e7;
+  --color-enamel-soft: #cfd8f0;
+  --color-panel: #221b10;
+  --color-panel-ink: #ece3cf;
+  --color-panel-soft: #b3a27f;
+  --color-panel-line: #362c1b;
+  --color-shutter: #5f9a80;
+  --color-rust: #e0705f;
 
-  --color-signal: #6e8bff;
-  --color-signal-soft: rgba(110, 139, 255, 0.12);
-  --color-security: #f26158;
-  --color-security-soft: rgba(242, 97, 88, 0.12);
-  --color-protocol: #4fd1c5;
-  --color-engineering: #a78bfa;
-  --color-ai: #f0a94b;
+  /* Kind enamels stay deep at night so their white lettering keeps its contrast. */
+  --color-security: #b33224;
+  --color-protocol: #2f6a54;
+  --color-engineering: #2a4fb0;
+  --color-ai: #94600f;
+  --color-note: #6a5634;
+  --color-shutter-plate: #2a5543;
+  --color-signal: #8fa6e6;
+  --color-signal-soft: rgba(143, 166, 230, 0.1);
+  --color-security-soft: rgba(224, 112, 95, 0.1);
+
+  --muted: #2a2215;
+  --accent: rgba(236, 223, 196, 0.06);
+  --border: rgba(236, 223, 196, 0.18);
+  --hairline: rgba(236, 223, 196, 0.1);
+  --input: rgba(236, 223, 196, 0.26);
+  --ring: var(--color-ink);
+
+  --wall-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .8 0 0 0 0 .6 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --thermal-cold: #4d86e0;
+  --thermal-hot: #e0624c;
+  --thermal-alpha: 0.4;
+  --thermal-flow-opacity: 0.7;
+  --thermal-formula-opacity: 0.12;
+
+  /* One light source at night: a soft street lamp over the sign, everything else in shadow. */
+  --wall-wash: radial-gradient(55% 45% at 28% 22%, rgba(255, 196, 120, 0.075), transparent 72%);
 }
 
 @layer base {
@@ -120,22 +169,48 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
+    overflow-x: clip;
+    scrollbar-color: color-mix(in srgb, var(--color-ink) 45%, transparent) var(--color-wall-deep);
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  html {
+    background-color: var(--color-wall);
+    background-image: var(--wall-texture);
   }
   body {
-    @apply bg-background text-foreground;
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    color: var(--color-ink);
+    overflow-x: clip;
+    caret-color: var(--color-enamel);
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--wall-wash);
+    background-size: cover;
+    background-position: center;
   }
   ::selection {
-    background: var(--color-signal);
-    color: #fff;
+    background: var(--color-enamel);
+    color: var(--color-enamel-ink);
   }
   :focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 2px;
-    border-radius: 2px;
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  a {
+    text-underline-offset: 0.22em;
   }
   @media (prefers-reduced-motion: reduce) {
-    * {
+    *,
+    *::before,
+    *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
@@ -144,103 +219,250 @@
   }
 }
 
-/* --- Utilities specific to this site ------------------------------------- */
+/* --- Layout helpers ------------------------------------------------------- */
 
-/* Tabular figures for ledger rows, dates, indices. */
+.wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 78rem;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .wrap {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* A region that spans the full viewport width from inside the centred column. */
+.bleed {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
 .tnum {
   font-variant-numeric: tabular-nums;
-  font-feature-settings: 'tnum';
 }
 
-/* Mono eyebrow / label used across the ledger rail. */
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
+/* Wall lettering for links set on the ochre ground. */
+.wall-link {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: color-mix(in srgb, var(--color-ink) 35%, transparent);
+  transition: text-decoration-color 0.2s;
+}
+.wall-link:hover {
+  text-decoration-color: var(--color-ink);
+}
+
+/* --- Enamel plate: the one template every sign on the street is cut from -- */
+
+.plate {
+  --plate-r: 0.9rem;
+  --keyline: 6px;
+  position: relative;
+  border-radius: var(--plate-r);
+  background-color: var(--color-enamel);
+  /* Enamel is glass fired on steel: a faint top sheen and a darker lower lip. */
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0) 38%, rgba(0, 0, 0, 0.08));
+  color: var(--color-enamel-ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.22),
+    0 2px 2px -1px rgba(30, 18, 2, 0.35),
+    0 14px 24px -14px rgba(30, 18, 2, 0.6);
+}
+.plate::after {
+  content: '';
+  position: absolute;
+  inset: var(--keyline);
+  border: 2px solid currentColor;
+  border-radius: calc(var(--plate-r) - var(--keyline) + 2px);
+  opacity: 0.92;
+  pointer-events: none;
+}
+.plate--sm {
+  --plate-r: 0.55rem;
+  --keyline: 3.5px;
+}
+.plate--sm::after {
+  border-width: 1.5px;
+}
+.plate--green {
+  background-color: var(--color-shutter-plate);
+}
+/* White enamel with cobalt lettering: the inverse plate, for use on the cobalt field. */
+.plate--white {
+  background-color: var(--color-enamel-ink);
+  color: #1b3f95;
+}
+.plate--rust {
+  background-color: var(--color-rust);
+}
+.dark .plate {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 16px 28px -16px rgba(0, 0, 0, 0.9);
+}
+
+/* Steel rivet heads. */
+.rivet {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, #f1f3f6 0 25%, #a9b0bb 55%, #6d7480 100%);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+  z-index: 1;
+}
+
+/* Plate lettering. */
+.plate-type {
+  font-family: var(--font-display);
+  font-weight: 800;
   text-transform: uppercase;
-  color: var(--muted-foreground);
+  letter-spacing: var(--tracking-plate);
+  line-height: 0.92;
 }
 
-/* Link that draws its underline in on hover (used in body prose + nav). */
-.link-underline {
-  background-image: linear-gradient(var(--color-signal), var(--color-signal));
-  background-size: 0% 1px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  transition: background-size 0.28s cubic-bezier(0.65, 0, 0.35, 1);
-  color: inherit;
+/* Interactive plates (links, buttons): lift a little and take the white-enamel focus ring. */
+a.plate,
+button.plate {
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s;
 }
-.link-underline:hover {
-  background-size: 100% 1px;
+a.plate:hover,
+button.plate:hover {
+  transform: translateY(-2px);
+}
+a.plate:active,
+button.plate:active {
+  transform: translateY(1px);
 }
 
-/* Load-in stagger for the hero ledger. Disabled under reduced-motion (see base). */
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
+/* White enamel panel for long reading. */
+.panel {
+  background: var(--color-panel);
+  color: var(--color-panel-ink);
+  border-radius: 1rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 2px 2px -1px rgba(30, 18, 2, 0.18),
+    0 22px 40px -28px rgba(30, 18, 2, 0.55);
+}
+.dark .panel {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 22px 40px -28px rgba(0, 0, 0, 0.9);
+}
+
+/* --- Motion: plates hang from their rivet ---------------------------------- */
+
+/* On load the plates settle on their rivet once, in house-number order. Content is visible from
+   the first frame: only the angle moves. */
+@keyframes hang {
+  0% {
+    transform: rotate(-6deg);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  35% {
+    transform: rotate(3.2deg);
+  }
+  60% {
+    transform: rotate(-1.4deg);
+  }
+  82% {
+    transform: rotate(0.5deg);
+  }
+  100% {
+    transform: rotate(0);
   }
 }
-.rise {
-  opacity: 0;
-  animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+/* Touched, a plate swings a little on its rivet and comes to rest. */
+@keyframes swing {
+  0% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(3deg);
+  }
+  50% {
+    transform: rotate(-1.8deg);
+  }
+  75% {
+    transform: rotate(0.7deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+.hang {
+  transform-origin: 50% 0.6rem;
+  animation: hang 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 120ms);
+}
+.swing-host:hover .swing,
+.swing-host:focus-visible .swing {
+  animation: swing 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: 50% 0.6rem;
 }
 
-/* --- Prose: the article reading surface -------------------------------- */
+/* --- Prose: the reading surface (sits on a white enamel panel) ------------ */
 .prose {
   font-size: 1.0625rem;
-  line-height: 1.75;
-  color: var(--foreground);
+  line-height: 1.78;
+  color: var(--color-panel-ink);
 }
 .prose > * + * {
   margin-top: 1.25rem;
 }
-.prose p {
-  color: color-mix(in srgb, var(--foreground) 88%, var(--muted-foreground));
+.prose p,
+.prose li {
+  color: color-mix(in srgb, var(--color-panel-ink) 90%, var(--color-panel-soft));
 }
 .prose h2,
 .prose h3,
 .prose h4 {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: var(--tracking-tightish);
-  color: var(--foreground);
-  scroll-margin-top: 5.5rem;
+  font-weight: 800;
+  letter-spacing: 0.005em;
+  color: var(--color-panel-ink);
+  scroll-margin-top: 6rem;
+  line-height: 1.12;
+  text-wrap: balance;
 }
 .prose h2 {
-  margin-top: 3rem;
-  margin-bottom: 1rem;
-  font-size: 1.5rem;
-  line-height: 1.2;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--hairline);
+  margin-top: 3.25rem;
+  margin-bottom: 0.9rem;
+  font-size: 2rem;
 }
 .prose h3 {
-  margin-top: 2.25rem;
+  margin-top: 2.4rem;
   margin-bottom: 0.5rem;
-  font-size: 1.2rem;
+  font-size: 1.5rem;
 }
 .prose h4 {
-  margin-top: 1.75rem;
+  margin-top: 1.9rem;
   margin-bottom: 0.35rem;
-  font-size: 1.05rem;
+  font-size: 1.2rem;
 }
 .prose a {
-  color: var(--color-signal);
+  color: var(--color-enamel);
   text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
-  text-decoration-color: color-mix(in srgb, var(--color-signal) 40%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--color-enamel) 40%, transparent);
   transition: text-decoration-color 0.2s;
 }
-.prose a:hover {
-  text-decoration-color: var(--color-signal);
+.dark .prose a {
+  color: var(--color-signal);
 }
-/* Heading anchor links (Nuxt Content wraps headings in <a>) stay as plain headings. */
+.prose a:hover {
+  text-decoration-color: currentColor;
+}
 .prose h2 a,
 .prose h3 a,
 .prose h4 a {
@@ -250,11 +472,11 @@
 .prose h2 a:hover,
 .prose h3 a:hover,
 .prose h4 a:hover {
-  color: var(--color-signal);
+  color: var(--color-enamel);
 }
 .prose strong {
   font-weight: 600;
-  color: var(--foreground);
+  color: var(--color-panel-ink);
 }
 .prose ul,
 .prose ol {
@@ -270,9 +492,13 @@
   content: '';
   position: absolute;
   left: -1.1rem;
-  top: 0.72em;
-  width: 5px;
-  height: 1px;
+  top: 0.7em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--color-enamel);
+}
+.dark .prose ul > li::before {
   background: var(--color-signal);
 }
 .prose ol {
@@ -281,46 +507,46 @@
 .prose ol > li::marker {
   font-family: var(--font-mono);
   font-size: 0.85em;
-  color: var(--muted-foreground);
+  color: var(--color-panel-soft);
 }
 .prose li {
   margin-top: 0.4rem;
-  color: color-mix(in srgb, var(--foreground) 88%, var(--muted-foreground));
 }
 .prose li > ul,
 .prose li > ol {
   margin-top: 0.4rem;
 }
 .prose blockquote {
-  border-left: 2px solid var(--border);
-  padding-left: 1rem;
-  color: var(--muted-foreground);
+  margin-left: 0;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--color-panel-line);
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--color-wall) 10%, var(--color-panel));
   font-style: normal;
 }
 .prose blockquote p {
-  color: var(--muted-foreground);
+  color: color-mix(in srgb, var(--color-panel-ink) 82%, var(--color-panel-soft));
 }
 .prose hr {
   border: 0;
-  border-top: 1px solid var(--hairline);
-  margin: 2.5rem 0;
+  border-top: 1px solid var(--color-panel-line);
+  margin: 2.75rem 0;
 }
 .prose :not(pre) > code {
   font-family: var(--font-mono);
-  font-size: 0.86em;
-  background: var(--muted);
-  border: 1px solid var(--hairline);
+  font-size: 0.85em;
+  background: color-mix(in srgb, var(--color-panel-line) 55%, transparent);
   border-radius: 4px;
-  padding: 0.1em 0.36em;
-  color: var(--foreground);
+  padding: 0.12em 0.38em;
+  color: var(--color-panel-ink);
 }
 .prose pre {
   font-family: var(--font-mono);
   font-size: 0.84rem;
   line-height: 1.7;
-  background: var(--muted);
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--color-panel-line) 35%, var(--color-panel));
+  border: 1px solid var(--color-panel-line);
+  border-radius: 0.6rem;
   padding: 1rem 1.15rem;
   margin: 1.5rem 0;
   overflow-x: auto;
@@ -337,29 +563,28 @@
   font-size: 0.9rem;
   display: block;
   overflow-x: auto;
+  font-variant-numeric: tabular-nums;
 }
 .prose th,
 .prose td {
-  border: 1px solid var(--border);
+  border: 1px solid var(--color-panel-line);
   padding: 0.5rem 0.75rem;
   text-align: left;
   vertical-align: top;
 }
 .prose th {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
   font-weight: 600;
-  background: var(--muted);
-  color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--color-panel-line) 40%, var(--color-panel));
+  color: var(--color-panel-ink);
 }
 .prose img {
-  border-radius: 0.5rem;
-  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  border: 1px solid var(--color-panel-line);
 }
 .prose .not-prose {
-  color: var(--foreground);
+  color: var(--color-panel-ink);
 }
 
 /* Shiki dual-theme: swap to the dark palette under .dark on <html>. */

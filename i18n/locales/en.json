@@ -1,46 +1,52 @@
 {
   "meta": {
-    "role": "Blockchain & AI Agent Engineer",
-    "tagline": "Building and breaking systems across Cardano, EVM, and AI agents."
+    "role": "Layer 2 & AI Agent Engineer",
+    "tagline": "Phạm Hải (Ania) builds Layer 2 on Cardano, writes SDKs for wallets and games on Hydra, and builds autonomous AI agents. Plus notes on security, protocols and AI."
   },
   "nav": {
     "writing": "Writing",
     "projects": "Projects",
     "about": "About",
-    "home": "Index"
+    "home": "Home",
+    "main": "Main navigation"
+  },
+  "street": {
+    "type": "St.",
+    "street": "{name} St.",
+    "lane": "{name} Lane",
+    "number": "No. {n}"
   },
   "actions": {
-    "readMore": "Read",
     "allWriting": "All writing",
-    "viewProject": "Repository",
-    "viewSource": "Source",
-    "backToWriting": "Writing",
-    "toggleTheme": "Toggle theme",
-    "download": "Download CV"
+    "allProjects": "All projects",
+    "contact": "Work with me",
+    "backToWriting": "Back to all writing",
+    "toggleTheme": "Switch day / night",
+    "language": "Language",
+    "viewRepo": "Open repository",
+    "moreAbout": "More about me"
   },
   "home": {
-    "ledger": "Ledger",
-    "position": "Position",
-    "focus": "Focus",
-    "based": "Based in",
-    "writes": "Writes on",
-    "location": "Hà Nội, Việt Nam",
-    "intro": "I'm Ania. I build on-chain systems on Cardano and EVM, research AI agents, and like taking security incidents apart. Every analysis here comes with a plain-language version for non-technical readers.",
-    "featuredWriting": "Selected writing",
-    "focusAreas": "Focus areas",
-    "elsewhere": "Elsewhere"
+    "lead": "Blockchain Web3 Engineer {'|'} AI-Agent Researcher {'|'} Scientist",
+    "houses": "Selected projects",
+    "journeyTitle": "From refrigeration cycles to Layer 2",
+    "methodTitle": "Spec first, code second",
+    "methodLead": "Whether the work is for a client or handed to my own AI agents, it goes through these four steps.",
+    "writingTitle": "Selected writing",
+    "writingLead": "I write about security, protocols and AI agents. Every analysis comes with a plain-language version for non-technical readers.",
+    "contactTitle": "Need Layer 2 or AI agent work?",
+    "contactBody": "Email me a few lines: what you are working on, what you want out of it, and when it needs to be done. Want to see code first? It is on GitHub."
   },
   "writing": {
     "title": "Writing",
-    "lead": "Forensic security analyses and protocol-engineering essays. Long-form, technical, in the language the work was done in.",
+    "lead": "Attack teardowns, notes on protocols, AI agents and engineering. Each entry stays in the language it was written in, Vietnamese or English, untranslated.",
     "all": "All",
-    "empty": "No entries in this language yet.",
+    "empty": "No matching entries.",
     "translationNote": "This entry is written in {lang}.",
     "toc": "Contents",
-    "publishedOn": "Published",
-    "filedUnder": "Filed under",
     "readingTime": "{n} min read",
-    "search": "Search entries...",
+    "search": "Search entries",
+    "count": "{n} entries",
     "credits": {
       "content": "Content & review",
       "writer": "Written by"
@@ -48,17 +54,37 @@
   },
   "projects": {
     "title": "Projects",
-    "lead": "Open-source tooling and applied blockchain work. Selected repositories and products.",
-    "stars": "stars"
+    "lead": "Numbered by priority: Hydra first, then AI agents, then open-source tools.",
+    "stars": "stars",
+    "private": "Closed source"
   },
   "about": {
     "title": "About",
-    "lead": "Software, blockchain, and AI-agent engineer. I care about systems that stay correct even under attack, and I stay curious about the basic sciences - physics, chemistry, life, the cosmos.",
+    "street": "Ania",
+    "lead": "Software, blockchain, and AI-agent engineer. I care about systems that stay correct even under attack, and I stay curious about the basic sciences: physics, chemistry, life, the cosmos.",
+    "journey": "The path",
+    "method": "How I work",
     "experience": "Experience",
     "stack": "Stack",
-    "credentials": "Credentials",
-    "writing": "Writing",
-    "contact": "Contact"
+    "credentials": "Education & credentials",
+    "contact": "Contact",
+    "portraitAlt": "Portrait of Phạm Hải",
+    "room": {
+      "title": "Simulated room controls",
+      "temp": "Room",
+      "ac": "AC",
+      "fan": "Fan",
+      "heater": "Heater",
+      "window": "Window",
+      "on": "On",
+      "off": "Off",
+      "level": "Speed {n}",
+      "colder": "Lower the AC setpoint",
+      "warmer": "Raise the AC setpoint",
+      "outdoor": "Outside {n}°C",
+      "cooling": "Cooling {n}%",
+      "holding": "At setpoint"
+    }
   },
   "kind": {
     "security": "Security",
@@ -68,7 +94,14 @@
     "note": "Note"
   },
   "footer": {
-    "built": "Built with Nuxt & Nuxt Content. Set in Space Grotesk, Inter, JetBrains Mono.",
-    "rights": "All notes are the author's own."
+    "close": "See you at the next house number.",
+    "built": "Built with Nuxt & Nuxt Content. Set in Big Shoulders, Be Vietnam Pro, JetBrains Mono.",
+    "rights": "All views here are my own."
+  },
+  "error": {
+    "notFound": "No such house number",
+    "notFoundBody": "This address is not on the street. The page may have moved.",
+    "other": "This page hit an error",
+    "back": "Back to the top of the street"
   }
 }

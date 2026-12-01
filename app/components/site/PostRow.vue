@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { Kind } from '@/composables/useKind'
 
-// One entry in the writing index - a typographic row, not a card. Numbered because the index
-// is a real chronological sequence. Title shifts right on hover to reveal the accent marker.
+// One entry in the writing index: a house on the writing street. The number is the post's fixed
+// house number (publishing order, see houseNumbers), so it is an address, not decoration.
 const props = defineProps<{
   to: string
   index: number
@@ -15,49 +15,49 @@ const props = defineProps<{
 }>()
 
 const { t, locale } = useI18n()
-// Posts are not translated in place; flag the ones written in the other language.
 const foreign = computed(() => !!props.lang && props.lang !== locale.value)
-const num = computed(() => String(props.index).padStart(2, '0'))
 const displayDate = computed(() => (props.date ? props.date.slice(0, 10) : ''))
 </script>
 
 <template>
-  <NuxtLink
-    :to="to"
-    class="group block border-t border-hairline py-6 transition-colors first:border-t-0 hover:bg-accent/40"
-  >
-    <div class="grid gap-x-6 gap-y-2 md:grid-cols-[3rem_1fr_auto] md:items-baseline">
-      <span class="eyebrow tnum hidden pt-0.5 text-muted-foreground/70 md:block">{{ num }}</span>
-
-      <div class="min-w-0">
-        <div class="flex items-center gap-2">
-          <span
-            class="hidden h-px w-0 bg-signal transition-all duration-300 ease-out group-hover:w-5 md:inline-block"
-            aria-hidden="true"
-          />
-          <h3 class="font-display text-lg font-medium tracking-tightish text-foreground transition-transform duration-300 ease-out md:text-xl md:group-hover:translate-x-0.5">
-            {{ title }}
-          </h3>
-        </div>
-        <p v-if="summary" class="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          {{ summary }}
-        </p>
-        <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
-          <KindTag v-if="kind" :kind="kind" />
-          <span
-            v-if="foreign"
-            class="rounded-sm border border-border px-1.5 py-px font-mono text-[0.625rem] uppercase tracking-[0.08em] text-muted-foreground"
-            :title="lang === 'vi' ? 'Tiếng Việt' : 'English'"
-          >
-            {{ lang }}
-          </span>
-          <span v-if="readingTime" class="font-mono text-[0.6875rem] text-muted-foreground/80">
-            {{ t('writing.readingTime', { n: readingTime }) }}
-          </span>
-        </div>
+  <NuxtLink :to="to" class="post-row swing-host group grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 px-4 py-6 sm:gap-x-6 sm:px-7">
+    <span class="swing inline-flex pt-0.5"><HouseNumber :n="index" size="sm" /></span>
+    <div class="min-w-0">
+      <h3 class="font-display text-[1.45rem] font-extrabold leading-[1.15] tracking-[0.01em] text-balance sm:text-[1.7rem]">
+        <span class="post-row__title">{{ title }}</span>
+      </h3>
+      <p v-if="summary" class="mt-2 max-w-[68ch] text-[0.95rem] leading-relaxed text-panel-soft">{{ summary }}</p>
+      <div class="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[0.75rem] text-panel-soft">
+        <KindTag v-if="kind" :kind="kind" />
+        <time v-if="displayDate" class="tnum" :datetime="displayDate">{{ displayDate }}</time>
+        <span v-if="readingTime">{{ t('writing.readingTime', { n: readingTime }) }}</span>
+        <span v-if="foreign" class="rounded-[4px] border border-[var(--color-panel-line)] px-1.5 py-px uppercase" :title="lang === 'vi' ? 'Tiếng Việt' : 'English'">
+          {{ lang }}
+        </span>
       </div>
-
-      <time v-if="displayDate" class="eyebrow tnum shrink-0 md:pt-0.5">{{ displayDate }}</time>
     </div>
   </NuxtLink>
 </template>
+
+<style scoped>
+.post-row {
+  border-top: 1px solid var(--color-panel-line);
+  transition: background-color 0.2s;
+}
+.post-row:first-child {
+  border-top: 0;
+}
+.post-row:hover {
+  background: color-mix(in srgb, var(--color-wall) 9%, transparent);
+}
+.post-row__title {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 0.2s;
+}
+.post-row:hover .post-row__title {
+  text-decoration-color: var(--color-enamel);
+}
+</style>

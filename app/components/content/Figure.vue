@@ -5,11 +5,11 @@ defineProps<{ src: string; alt?: string; caption?: string; label?: string }>()
 
 <template>
   <figure class="not-prose my-8">
-    <div class="overflow-hidden rounded-md border border-border bg-muted">
+    <div class="overflow-hidden rounded-[0.6rem] border border-[var(--color-panel-line)] bg-muted">
       <img :src="src" :alt="alt ?? caption ?? ''" class="block w-full" loading="lazy" />
     </div>
-    <figcaption v-if="caption || label" class="mt-2.5 flex gap-2 font-mono text-[0.75rem] leading-relaxed text-muted-foreground">
-      <span v-if="label" class="shrink-0 text-signal">{{ label }}</span>
+    <figcaption v-if="caption || label" class="mt-2.5 flex gap-2 text-[0.86rem] leading-relaxed text-panel-soft">
+      <span v-if="label" class="shrink-0 font-mono text-[0.8rem] text-signal">{{ label }}</span>
       <span>{{ caption }}</span>
     </figcaption>
   </figure>

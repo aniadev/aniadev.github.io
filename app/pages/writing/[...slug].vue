@@ -19,6 +19,22 @@ if (!post.value) {
   throw createError({ statusCode: 404, statusMessage: 'Writing entry not found', fatal: true })
 }
 
+// The post's house number: its fixed place in publishing order (see houseNumbers).
+const { data: siblings } = await useAsyncData('writing-order', () =>
+  queryCollection('writing').select('path', 'lang', 'draft', 'date').order('date', 'DESC').all(),
+)
+const houseNo = computed(() => {
+  const n = houseNumbers(siblings.value as any[]).get(route.path)
+  return n ? String(n).padStart(2, '0') : ''
+})
+const { label: kindLabel } = useKind()
+const address = computed(() => [
+  ...(houseNo.value ? [{ label: t('street.number', { n: houseNo.value }) }] : []),
+  ...(post.value?.kind ? [{ label: t('street.lane', { name: kindLabel(post.value.kind as any) }) }] : []),
+  { label: t('street.street', { name: t('writing.title') }), to: '/writing' },
+  { label: author.streetName, to: '/' },
+])
+
 const langName = computed(() => (post.value?.lang === 'vi' ? 'Tiếng Việt' : 'English'))
 const displayDate = computed(() => (post.value?.date ? String(post.value.date).slice(0, 10) : ''))
 const tocLinks = computed<any[]>(() => (post.value as any)?.body?.toc?.links ?? [])
@@ -74,76 +90,85 @@ useHead(() => ({
 </script>
 
 <template>
-  <article v-if="post" class="pt-10 md:pt-16">
-    <NuxtLink to="/writing" class="group inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground">
-      <Icon name="lucide:arrow-left" class="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
-      {{ t('actions.backToWriting') }}
-    </NuxtLink>
-
-    <!-- Article header -->
-    <header class="mt-8 max-w-3xl border-b border-hairline pb-8">
-      <KindTag v-if="post.kind" :kind="post.kind" />
-      <h1 class="mt-4 font-display text-3xl font-semibold leading-[1.08] tracking-display md:text-[2.75rem]">
+  <article v-if="post" class="pt-10 md:pt-14">
+    <!-- Header on the wall: the post's address, then the title. -->
+    <header class="max-w-[56rem]">
+      <Address :parts="address" />
+      <h1 class="mt-6 font-display text-[2.6rem] font-black leading-[1.12] tracking-[0.005em] text-balance md:text-[3.6rem] lg:text-[4.1rem]">
         {{ post.title }}
       </h1>
-      <p v-if="post.summary" class="mt-4 text-lg leading-relaxed text-muted-foreground">{{ post.summary }}</p>
-      <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-muted-foreground">
-        <span v-if="displayDate" class="tnum">{{ displayDate }}</span>
+      <p v-if="post.summary" class="mt-5 max-w-[60ch] text-[1.15rem] leading-relaxed text-ink-soft md:text-[1.25rem]">{{ post.summary }}</p>
+      <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2.5 font-mono text-[0.8rem] text-ink-soft">
+        <KindTag v-if="post.kind" :kind="post.kind" />
+        <time v-if="displayDate" class="tnum" :datetime="displayDate">{{ displayDate }}</time>
         <span v-if="post.readingTime">{{ t('writing.readingTime', { n: post.readingTime }) }}</span>
-        <span v-for="tag in post.tags" :key="tag" class="text-muted-foreground/80">#{{ tag }}</span>
+        <span v-for="tag in post.tags" :key="tag">#{{ tag }}</span>
       </div>
       <!-- Credits: the author owns content and editorial review; an AI model drafts the prose. -->
-      <dl class="mt-6 grid max-w-md grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
-        <dt class="font-mono text-[0.625rem] uppercase tracking-[0.14em] leading-5 text-muted-foreground">{{ t('writing.credits.content') }}</dt>
-        <dd class="text-foreground">{{ author.nickname }}</dd>
-        <template v-if="post.writer">
-          <dt class="font-mono text-[0.625rem] uppercase tracking-[0.14em] leading-5 text-muted-foreground">{{ t('writing.credits.writer') }}</dt>
-          <dd class="text-foreground">{{ post.writer }}</dd>
-        </template>
+      <dl class="mt-6 flex flex-wrap gap-x-8 gap-y-1 text-[0.92rem]">
+        <div class="flex gap-2">
+          <dt class="text-ink-soft">{{ t('writing.credits.content') }}:</dt>
+          <dd class="font-medium">{{ author.nickname }}</dd>
+        </div>
+        <div v-if="post.writer" class="flex gap-2">
+          <dt class="text-ink-soft">{{ t('writing.credits.writer') }}:</dt>
+          <dd class="font-medium">{{ post.writer }}</dd>
+        </div>
       </dl>
       <ClientOnly>
-        <p v-if="post.lang !== locale" class="mt-5 flex items-center gap-2 border-l-2 border-signal pl-3 text-sm text-muted-foreground">
-          <Icon name="lucide:languages" class="h-4 w-4 shrink-0" />
+        <p v-if="post.lang !== locale" class="mt-5 inline-flex items-center gap-2 rounded-[6px] bg-[var(--accent)] px-3 py-1.5 text-[0.92rem] text-ink-soft">
+          <Icon name="lucide:languages" class="h-4 w-4 shrink-0" aria-hidden="true" />
           {{ t('writing.translationNote', { lang: langName }) }}
         </p>
       </ClientOnly>
     </header>
 
-    <!-- Body + TOC rail -->
-    <div class="grid gap-x-10 pt-10 lg:grid-cols-[1fr_15rem]">
-      <div class="prose min-w-0 max-w-[44rem]">
-        <ContentRenderer :value="post" :components="mdcComponents" />
+    <!-- Body on a white enamel panel, contents rail on the wall. -->
+    <div class="mt-12 grid items-start gap-x-10 lg:grid-cols-[minmax(0,1fr)_15rem]">
+      <div class="panel -mx-5 px-5 py-10 sm:mx-0 sm:px-10 md:px-14 md:py-14">
+        <div class="prose mx-auto max-w-[44rem]">
+          <ContentRenderer :value="post" :components="mdcComponents" />
+        </div>
       </div>
 
       <aside v-if="tocLinks.length" class="hidden lg:block">
-        <div class="sticky top-24">
-          <p class="eyebrow">{{ t('writing.toc') }}</p>
-          <nav class="mt-4 border-l border-hairline">
-            <ul class="space-y-2 text-sm">
-              <li v-for="link in tocLinks" :key="link.id">
-                <a :href="`#${link.id}`" class="-ml-px block border-l border-transparent pl-4 text-muted-foreground transition-colors hover:border-signal hover:text-foreground">
-                  {{ link.text }}
-                </a>
-                <ul v-if="link.children?.length" class="mt-2 space-y-2">
-                  <li v-for="child in link.children" :key="child.id">
-                    <a :href="`#${child.id}`" class="-ml-px block border-l border-transparent pl-7 text-[0.8125rem] text-muted-foreground/80 transition-colors hover:border-signal hover:text-foreground">
-                      {{ child.text }}
-                    </a>
-                  </li>
-                </ul>
-              </li>
-            </ul>
-          </nav>
-        </div>
+        <nav class="sticky top-24" :aria-label="t('writing.toc')">
+          <h2 class="font-display text-[1.35rem] font-extrabold uppercase tracking-[0.06em]">{{ t('writing.toc') }}</h2>
+          <ul class="mt-4 space-y-2.5 text-[0.92rem] leading-snug">
+            <li v-for="link in tocLinks" :key="link.id">
+              <a :href="`#${link.id}`" class="toc-link">{{ link.text }}</a>
+              <ul v-if="link.children?.length" class="mt-2 space-y-2 pl-4">
+                <li v-for="child in link.children" :key="child.id">
+                  <a :href="`#${child.id}`" class="toc-link text-[0.86rem]">{{ child.text }}</a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
       </aside>
     </div>
 
-    <!-- Article footer -->
-    <footer class="mt-16 border-t border-hairline pt-8">
-      <NuxtLink to="/writing" class="group inline-flex items-center gap-1.5 text-sm text-foreground">
-        <Icon name="lucide:arrow-left" class="h-4 w-4 text-signal transition-transform group-hover:-translate-x-0.5" />
-        <span class="link-underline">{{ t('actions.backToWriting') }}</span>
+    <footer class="mt-14">
+      <NuxtLink to="/writing" class="wall-link inline-flex items-center gap-2 font-display text-[1.15rem] font-extrabold uppercase tracking-[0.08em]">
+        <Icon name="lucide:arrow-left" class="h-4 w-4" aria-hidden="true" />
+        {{ t('actions.backToWriting') }}
       </NuxtLink>
     </footer>
   </article>
 </template>
+
+<style scoped>
+.toc-link {
+  color: var(--color-ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-color: transparent;
+  transition:
+    color 0.2s,
+    text-decoration-color 0.2s;
+}
+.toc-link:hover {
+  color: var(--color-ink);
+  text-decoration-color: currentColor;
+}
+</style>

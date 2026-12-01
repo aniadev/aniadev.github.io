@@ -32,9 +32,10 @@ export default defineNuxtConfig({
   },
 
   // Class-based dark mode toggles `.dark` to match the Tailwind `dark` variant in main.css.
+  // Day is the default: the street is a sunlit ochre wall; night is the opt-in.
   colorMode: {
     classSuffix: '',
-    preference: 'dark',
+    preference: 'light',
     fallback: 'light',
     storageKey: 'ph-color-mode',
   },
@@ -75,9 +76,11 @@ export default defineNuxtConfig({
 
   fonts: {
     families: [
-      { name: 'Space Grotesk', provider: 'google' },
-      { name: 'Inter', provider: 'google' },
-      { name: 'JetBrains Mono', provider: 'google' },
+      { name: 'Big Shoulders', provider: 'google', weights: [700, 800, 900] },
+      { name: 'Be Vietnam Pro', provider: 'google', weights: [400, 500, 600, 700] },
+      { name: 'JetBrains Mono', provider: 'google', weights: [400, 500] },
+      // Italic math setting for the thermal formulas behind the About page.
+      { name: 'STIX Two Text', provider: 'google', weights: [400], styles: ['italic'] },
     ],
   },
 

@@ -22,7 +22,7 @@ const embed = computed(() =>
 
 <template>
   <figure class="not-prose my-8" :class="vertical ? 'mx-auto max-w-[22rem]' : ''">
-    <div class="overflow-hidden rounded-md border border-border bg-muted" :style="{ aspectRatio: aspect }">
+    <div class="overflow-hidden rounded-[0.6rem] border border-[var(--color-panel-line)] bg-muted" :style="{ aspectRatio: aspect }">
       <iframe
         v-if="youtube"
         :src="embed"
@@ -43,8 +43,8 @@ const embed = computed(() =>
         preload="metadata"
       />
     </div>
-    <figcaption v-if="caption || label" class="mt-2.5 flex gap-2 font-mono text-[0.75rem] leading-relaxed text-muted-foreground">
-      <span v-if="label" class="shrink-0 text-signal">{{ label }}</span>
+    <figcaption v-if="caption || label" class="mt-2.5 flex gap-2 text-[0.86rem] leading-relaxed text-panel-soft">
+      <span v-if="label" class="shrink-0 font-mono text-[0.8rem] text-signal">{{ label }}</span>
       <span>{{ caption }}</span>
     </figcaption>
   </figure>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+// Day street / night street.
 const colorMode = useColorMode()
 const { t } = useI18n()
 
@@ -12,13 +13,13 @@ function toggle() {
     type="button"
     :aria-label="t('actions.toggleTheme')"
     :title="t('actions.toggleTheme')"
-    class="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+    class="inline-flex h-9 w-9 items-center justify-center rounded-md text-ink-soft transition-colors hover:bg-[var(--accent)] hover:text-ink"
     @click="toggle"
   >
     <ClientOnly>
-      <Icon :name="colorMode.value === 'dark' ? 'lucide:sun' : 'lucide:moon'" class="h-4 w-4" />
+      <Icon :name="colorMode.value === 'dark' ? 'lucide:sun' : 'lucide:moon'" class="h-[18px] w-[18px]" />
       <template #fallback>
-        <Icon name="lucide:sun-moon" class="h-4 w-4" />
+        <Icon name="lucide:moon" class="h-[18px] w-[18px]" />
       </template>
     </ClientOnly>
   </button>

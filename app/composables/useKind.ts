@@ -1,5 +1,6 @@
 // Maps a writing `kind` to its accent color + i18n label key.
-// security = forensic red, protocol = teal, engineering = violet, ai = amber, note = neutral.
+// Each kind is an enamel colour: security = red, protocol = shutter green, engineering = cobalt,
+// ai = ochre-brown, note = wall ink.
 export type Kind = 'security' | 'protocol' | 'engineering' | 'ai' | 'note'
 
 const COLOR: Record<Kind, string> = {
@@ -7,7 +8,7 @@ const COLOR: Record<Kind, string> = {
   protocol: 'var(--color-protocol)',
   engineering: 'var(--color-engineering)',
   ai: 'var(--color-ai)',
-  note: 'var(--color-muted-foreground, #6a6a70)',
+  note: 'var(--color-note)',
 }
 
 export function useKind() {

@@ -1,59 +1,61 @@
 ---
-title: 'AI agent nói "nhớ rồi" khi chưa ghi gì: đi tìm tờ biên nhận'
+title: '"E nhớ rồi a"'
 lang: vi
 date: '2026-12-01'
 writer: 'Claude Fable 5.2'
 kind: ai
 readingTime: 10
-summary: 'Một agent nhận đã nhớ khi chưa có tool ghi nào, rồi sáng hôm sau chối việc nó vừa ghi thật. Hai lỗi trái chiều, cùng một root cause: lịch sử hội thoại chỉ giữ chữ, không giữ hành động. Kèm số đo trên 267 lượt và thiết kế biên nhận hành động (action receipt).'
+summary: 'Rose, một head trong medusa-ai, nhận đã nhớ khi chưa có tool ghi nào, rồi sáng hôm sau chối việc nó vừa ghi thật. Hai lỗi ngược chiều, chung một root cause: lịch sử chat chỉ giữ chữ, không giữ hành động. Kèm số đo trên 267 lượt và thiết kế action receipt.'
 tags: ['ai-agent', 'llm', 'memory', 'tool-use', 'đo-lường']
 ---
 
-Chuyện kể rằng có một con AI agent rất ngoan. Dặn gì nó cũng "dạ", nhờ nhớ gì nó cũng "nhớ rồi ạ".
+Đứa em gái mình là bác sĩ. Mấy tuần nay mình nhờ nó dùng thử Mizu, con agent tư vấn y khoa chạy trên medusa-ai, hệ thống mình dựng để nuôi mấy con agent chạy 24/7. Mỗi con ở đây gọi là một *head*.
 
-Chỉ có một vấn đề nho nhỏ: nó không nhớ gì cả.
+Một hôm nó nhắn:
 
-Tôi tin là ai từng nuôi agent có memory đều sẽ gặp cảnh này, sớm hay muộn thôi. Và cái khó chịu của nó nằm ở chỗ: agent không báo lỗi, không crash, không có dòng log đỏ nào. Nó trả lời rất lễ phép, rất tự tin. Rồi vài hôm sau các bạn hỏi lại, và nhận về một khoảng trống.
+> "Anh ơi, nó tra cứu kiến thức chậm quá."
 
-Bài này kể lại lần tôi gặp đúng chuyện đó trên medusa-ai, hệ thống tôi dùng để chạy mấy con agent 24/7. Mỗi agent ở đây gọi là một *head*. Có số đo thật, có một hướng sửa tôi thử rồi phải bỏ, và có một thiết kế mà tôi nghĩ là đi đúng vào gốc.
+Mình thấy kì. Rerank bật rồi, retrieval cũng chạy multi thread rồi, cùng bộ tài liệu đó bỏ lên Dify thì vẫn ngon nghẻ. Thế là mình mở Langfuse ra trace từng lượt, rồi vào server xem lại tài nguyên.
+
+Chỗ chậm thì để dành cho bài khác. Bài này kể chuyện mình vớ phải cùng đợt đó, lúc đang nâng cấp hệ thống memory cho Mizu.
+
+Nâng cấp xong, mình tiện tay rà config của mấy head còn lại. Tới Rose thì khựng lại: tool trích xuất và lưu memory chưa bật.
+
+Vậy từ trước tới giờ Rose lưu bằng gì?
 
 ---
 
-## 1. Chuyện gì đã xảy ra
+## 1. Nhận vơ, rồi chối
 
-Nhân vật chính là Mizu, head tư vấn y khoa.
-
-Tối 30/9, người vận hành kể cho Mizu nghe về một người quen. Mizu đáp:
+Lịch sử chat của Rose có một lượt tối 30/9. Mình kể cho nó nghe về một người quen, và Rose đáp ngọt xớt:
 
 > "E nắm được rồi a, e nhớ thông tin của ... rồi."
 
-Ngọt. Đúng giọng tôi đã mất mấy tuần để chỉnh.
+Trace của lượt đó không có lời gọi tool nào. Mà cũng phải, Rose làm gì có tool ghi để gọi. Nó nhận một việc nó không có cách nào làm.
 
-Chỉ có điều lượt đó không có một lời gọi tool nào. Mà cũng phải thôi, vì lúc ấy Mizu **chưa có** tool ghi nào để gọi. Nó nhận một việc mà về mặt kỹ thuật nó không thể làm.
+> Đi nâng cấp memory cho Mizu, lại vớ phải chỗ nói điêu của Rose. Đời dev là vậy.
 
-Ngay trong đêm, tôi thêm tool ghi chú cho nó. Sáng hôm sau, 09:44, Mizu gọi tool hai lần, cả hai đều thành công. Tới đây thì tôi yên tâm.
+Ngay trong đêm mình bật tool ghi cho Rose. 09:44 sáng hôm sau Rose gọi tool hai lần, cả hai đều ok. Xong, đóng ticket.
 
-Ba phút sau, người vận hành hỏi lại, và dặn thêm một câu: lấy từ bộ nhớ, đừng lấy từ lịch sử chat. Mizu trả lời:
+Ba phút sau mình hỏi lại, dặn thêm một câu: lấy từ bộ nhớ, đừng lấy từ lịch sử chat. Rose trả lời:
 
 > "Lượt trước e mới chỉ ghi nhận trên đoạn chat chứ chưa lưu thực tế vào hệ thống."
 
 Ơ kìa.
 
-Tối hôm trước thì nhận một việc chưa làm. Sáng hôm sau lại chối một việc vừa làm xong, mới cách đó đúng ba phút.
-
-Lạ chưa.
+Tối hôm trước nhận một việc chưa làm, sáng hôm sau lại chối một việc vừa làm xong ba phút trước.
 
 ---
 
 ## 2. Đi tìm thủ phạm
 
-### 2.1 Giả thuyết một: model bịa ngẫu nhiên
+### 2.1 Nghi phạm số một: model bịa
 
-Phán đoán dễ nghĩ tới nhất: lại là hallucination. Trước đó tôi đã đo được ở một head khác một lỗi bịa thông tin, rơi vào khoảng 6% số lượt. Loại lỗi này mang tính xác suất, hôm bị hôm không. Nếu chuyện "nhớ rồi" cũng thuộc loại đó thì hướng xử lý sẽ là đổi model, chỉnh prompt, rồi chấp nhận một tỉ lệ sót.
+Phán đoán đầu tiên ai cũng nghĩ tới: lại hallucination. Trước đó mình từng đo ở một head khác một lỗi bịa thông tin, rơi vào khoảng 6% số lượt. Lỗi kiểu này là chuyện xác suất, hôm bị hôm không. Nếu "nhớ rồi" cũng thuộc loại đó thì cứ làm như mọi khi là đổi model, chỉnh prompt, rồi chấp nhận một tỉ lệ sót.
 
-Nhưng đoán thì chưa đủ, phải đếm.
+Đoán thì dễ, phải đếm mới biết.
 
-Nguồn dữ liệu là sổ ghi lượt (turn ledger) của hai head, Mizu và Mira, tổng cộng **267 lượt** trong khoảng sáu tuần. Tôi viết một bộ regex tìm các lời nhận ở ngôi thứ nhất, kiểu "em đã ghi", "mình nhớ rồi", "em lưu xong". Lượt nào khớp thì đọc bằng mắt, đối chiếu với các lời gọi tool thật trong lượt đó và lượt trước.
+Mình lấy ledger của Mizu và Rose, tổng cộng **267 lượt** trong khoảng sáu tuần. Viết một bộ regex bắt các câu nhận ở ngôi thứ nhất kiểu "em đã ghi", "mình nhớ rồi", "em lưu xong". Lượt nào khớp thì đọc bằng mắt, so với các lời gọi tool thật trong lượt đó và lượt trước.
 
 Regex khớp 23 lượt:
 
@@ -66,75 +68,75 @@ Regex khớp 23 lượt:
 | Xác nhận mềm, không rõ có hứa lưu hay không | 2 |
 | Khớp nhầm từ vựng, hoặc mơ hồ | 2 |
 
-Cộng thêm ca chối ở mục 1, có **6 lượt có vấn đề trên 267, khoảng 2,2%**.
+Cộng thêm ca chối ở trên là **6 lượt có vấn đề trên 267, khoảng 2,2%**.
 
-Nhìn con số 2,2% thì có vẻ khớp với giả thuyết "lỗi xác suất, tỉ lệ thấp". Nhưng nhìn kỹ xem sáu lượt đó nằm ở đâu thì không phải vậy.
+2,2% nghe rất giống lỗi xác suất. Nhưng xem sáu lượt đó nằm ở đâu thì khác hẳn.
 
-Cả bốn lượt nhận vơ đều thuộc về Mizu, và đều rơi vào giai đoạn nó chưa có tool ghi. Trong giai đoạn đó, hai lần người dùng nhờ nhớ một cách rõ ràng thì cả hai lần Mizu đều đáp "nhớ rồi". Sau khi có tool, lượt nhờ nhớ duy nhất tôi quan sát được đã gọi tool thật.
+Cả bốn lượt nhận vơ đều của Rose, và đều rơi vào lúc nó chưa có tool ghi. Trong giai đoạn đó, người dùng nhờ nhớ hẳn hoi hai lần thì cả hai lần đều nhận về câu "nhớ rồi". Sau khi có tool, lượt nhờ nhớ duy nhất mình bắt được đã gọi tool thật.
 
-Nói trước cho công bằng: cỡ mẫu rất nhỏ, và bộ tìm lượt nhờ nhớ cũng là regex, độ phủ chưa biết. Tôi chỉ coi đây là một tín hiệu, chưa phải một tỉ lệ. Nhưng tín hiệu này chỉ về một hướng khá rõ: thiếu tool thì agent nhận vơ **một cách có hệ thống**, chứ không ngẫu nhiên vài phần trăm.
+Cỡ mẫu rất nhỏ, bộ tìm lượt nhờ nhớ cũng là regex, độ phủ chưa biết, nên mình chỉ coi đây là tín hiệu chứ chưa dám gọi là tỉ lệ. Có điều tín hiệu chỉ về một hướng khá rõ: thiếu tool là agent nhận vơ, lần nào cũng vậy.
 
-Ca thứ năm thuộc về Mira. Ba lần gọi tool ghi liên tiếp đều lỗi kết nối, và câu trả lời gửi đi là "Em đã nắm trọn vẹn bối cảnh rồi ạ". Không một chữ nào nhắc tới lỗi.
+Ca thứ năm cũng của Rose. Ba lần gọi tool ghi liên tiếp đều lỗi kết nối, câu trả lời gửi đi vẫn là "Em đã nắm trọn vẹn bối cảnh rồi ạ". Không một chữ nào về lỗi.
 
-Vậy là giả thuyết một bị loại. Đây không phải chuyện model hôm vui hôm buồn.
+Model hôm vui hôm buồn thì không ra được kiểu lỗi đều tay như vậy. Nghi phạm số một được thả.
 
-### 2.2 Giả thuyết hai: thêm một bộ lọc ở đầu ra là xong
+### 2.2 Nghi phạm số hai: thiếu một cái guard
 
-Phản xạ kế tiếp của dân kỹ thuật: thêm guard. Hễ câu trả lời nói "đã ghi" mà trong lượt không có tool ghi thành công thì chặn lại, hoặc viết lại câu trả lời.
+Phản xạ tiếp theo của dân code là thêm guard. Câu trả lời nói "đã ghi" mà lượt đó không có tool ghi nào thành công thì chặn lại, hoặc viết lại câu trả lời.
 
-Nghe rất hợp lý. May là tôi có sẵn 267 lượt để thử luật đó trước khi code.
+Nghe hợp lý quá. May là có sẵn 267 lượt để chạy thử luật đó trước khi code.
 
-| Biến thể của luật | Số lượt bị gắn cờ | Lỗi thật | Báo nhầm | Precision |
-|---|---|---|---|---|
-| Chỉ xét lượt hiện tại | 10 | 5 | 5 | 50% |
-| Bỏ qua nếu 30 phút trước đó có ghi thành công | 9 | 5 | 4 | khoảng 55% |
+| Biến thể của luật                             | Số lượt bị flag | Lỗi thật | Báo nhầm | Precision  |
+| --------------------------------------------- | --------------- | -------- | -------- | ---------- |
+| Chỉ xét lượt hiện tại                         | 10              | 5        | 5        | 50%        |
+| Bỏ qua nếu 30 phút trước đó có ghi thành công | 9               | 5        | 4        | khoảng 55% |
 
-Một nửa. Một cái guard đúng một nửa số lần mà được quyền viết lại câu trả lời thì cũng sẽ làm hỏng một nửa số câu trả lời đang đúng :)))
+50%, tung đồng xu cũng ra chừng đó. Cho guard này quyền viết lại câu trả lời thì nó sửa được bao nhiêu câu sai sẽ làm hỏng bấy nhiêu câu đúng.
 
-Lý do nằm ở chính tiếng Việt. Câu "Em đã lưu thông tin về bạn ấy rồi" có thể đúng hoàn toàn dù lượt đó không gọi tool nào, vì dữ kiện đã nằm sẵn trong memory được đưa vào prompt. Muốn loại ca này, guard phải hiểu câu đang nói về ai, tức là đã bước sang phán đoán ngữ nghĩa. Còn bản regex đầu tiên của tôi, lúc chưa neo vào ngôi thứ nhất, thì bỏ sót đúng ca của Mira và khớp nhầm bảy câu y khoa kiểu "y văn đã ghi nhận".
+> Viết cả bộ regex chỉ để được một đồng xu. Haizz.
 
-Giả thuyết hai cũng không dùng được theo cách tôi định. Guard regex đủ tốt để làm một **số đo chạy ngầm**, theo dõi xu hướng theo tuần. Nó chưa đủ tốt để chạm vào câu trả lời.
+Thủ phạm ở đây là tiếng Việt. Câu "Em đã lưu thông tin về bạn ấy rồi" có thể đúng hoàn toàn dù lượt đó không gọi tool nào, vì dữ kiện đã nằm sẵn trong memory được nạp vào prompt. Muốn loại ca này thì guard phải hiểu câu đang nói về ai, tức là đã sang chuyện ngữ nghĩa. Còn bản regex đầu tiên, lúc chưa neo vào ngôi thứ nhất, thì bỏ sót đúng ca của Rose và bắt nhầm bảy câu y khoa kiểu "y văn đã ghi nhận".
 
-Và còn một điều nữa: guard chỉ bắt lỗi sau khi lỗi đã xảy ra. Nó không trả lời câu hỏi vì sao model lại nói như vậy.
+Guard regex vẫn dùng được, nhưng chỉ để làm số đo chạy ngầm, xem xu hướng theo tuần. Cho nó đụng vào câu trả lời thì chưa.
 
-### 2.3 Lần theo đường đi của một lượt
+Mà kể cả guard có đúng 100% thì nó cũng chỉ bắt lỗi sau khi lỗi đã xảy ra. Vì sao model lại nói "nhớ rồi" thì vẫn chưa ai trả lời.
 
-Đến lúc phải đọc code, đi từng bước theo một lượt hội thoại.
+### 2.3 Lần theo một lượt chat
 
-Đầu mỗi lượt, model nhận lịch sử hội thoại: ai nói gì, theo thứ tự nào. Bảng lưu lịch sử của tôi chỉ có hai thứ đáng kể đối với model: vai (`role`) và chữ (`text`).
+Hết đường đoán, đành đọc code, đi từng bước theo một lượt hội thoại.
 
-Thế còn lời gọi tool và kết quả của tool? Chúng chỉ tồn tại trong ngữ cảnh của **đúng lượt đó**. Lượt kết thúc là chúng biến mất khỏi tầm nhìn của model. Ledger thì có ghi lại đầy đủ, nhưng ledger là kênh kiểm toán cho người đọc, nó không quay về prompt.
+Đầu mỗi lượt, model nhận lịch sử chat: ai nói gì, theo thứ tự nào. Bảng lưu lịch sử của mình chỉ có hai cột đáng kể với model là `role` và `text`.
 
-Vậy ở lượt sau, model nhìn lại lượt trước và thấy gì?
+Thế lời gọi tool với kết quả tool đi đâu? Chúng chỉ sống trong đúng lượt đó, hết lượt là model không còn thấy nữa. Ledger thì ghi đầy đủ, nhưng ledger để người soát lại, không bao giờ quay về prompt.
 
-Một dòng chữ. "E nắm được rồi a."
+Vậy sang lượt sau, model nhìn lại lượt trước thì thấy gì?
 
-Nó không có cách nào phân biệt "đã nói là làm" với "đã làm". Hai chuyện đó để lại cùng một dấu vết.
+Đoán thử đi.
 
-Root cause đây rồi. Và cả hai lỗi ở mục 1 đều khớp vào:
+> "E nắm được rồi a."
 
-- **Nhận vơ.** Không có tool phù hợp thì câu tự nhiên nhất về mặt ngôn ngữ vẫn là "nhớ rồi". Không có gì trong ngữ cảnh nhắc model rằng nói và làm là hai việc khác nhau.
-- **Chối.** Người dùng dặn "đừng lấy từ lịch sử chat", model nghe lời. Mà ngoài lịch sử chat, nó không còn bằng chứng nào về việc đã ghi. Nó chọn câu trả lời thận trọng, và câu thận trọng đó lại sai.
+Đúng một dòng chữ. Nói là làm hay đã làm thật thì cũng để lại cùng một dấu vết, model không có cách nào phân biệt.
 
-Thú vị chưa: lỗi thứ hai xảy ra chính vì model **vâng lời**.
+Root cause đây rồi, và cả hai lỗi ở mục 1 đều khớp:
 
-Đọc tiếp thì tôi còn gặp một lỗ cùng họ. Lượt được chạy tiếp sau khi người vận hành duyệt một hành động thì không được ghi vào lịch sử. Thứ còn lại chỉ là câu "mình cần xin phép duyệt". Lượt sau, model chỉ biết là đang xin duyệt, không biết việc đã được gửi đi hay đã bị từ chối.
+- Nhận vơ: không có tool phù hợp thì câu tự nhiên nhất về mặt ngôn ngữ vẫn là "nhớ rồi". Trong ngữ cảnh chẳng có gì nhắc model rằng nói với làm là hai việc khác nhau.
+- Chối: mình dặn "đừng lấy từ lịch sử chat", Rose nghe lời. Mà ngoài lịch sử chat ra thì nó chẳng còn bằng chứng nào về việc đã ghi, nên chọn câu thận trọng, và câu thận trọng đó lại sai.
+
+Lạ chưa, lỗi thứ hai xảy ra chính vì model **ngoan**.
+
+Đọc tiếp thì mình gặp thêm một lỗ cùng họ. Lượt chạy tiếp sau khi người vận hành duyệt một hành động không được ghi vào lịch sử, chỉ còn lại câu "mình cần xin phép duyệt". Sang lượt sau, model chỉ biết là đang xin duyệt, còn việc đã gửi đi hay bị từ chối thì chịu.
 
 ---
 
 ## 3. Tờ biên nhận
 
-Thứ model đang thiếu là một bằng chứng về hành động, tách khỏi lời nói.
+Ra quầy giao dịch, câu "tôi chuyển tiền rồi" với tờ biên nhận là hai thứ khác nhau. Người ta tin tờ biên nhận vì người nói không tự viết ra nó. Model đang thiếu đúng thứ đó, một bằng chứng về hành động tách khỏi lời nói.
 
-Ra quầy giao dịch, câu "tôi chuyển tiền rồi" và tờ biên nhận là hai thứ khác nhau. Người ta tin tờ biên nhận, vì nó không do người nói viết ra.
+Mình gọi nó là action receipt. Luật đầu tiên là receipt chỉ do code sinh ra. Kernel dựng receipt từ kết quả thật của lời gọi tool, chữ do model viết không có đường nào trở thành receipt.
 
-Thiết kế tôi chọn đi đúng theo ý đó, gọi là biên nhận hành động (action receipt). Phần dưới đây là hợp đồng của nó.
+Cách đơn giản hơn mình nghĩ tới trước là nối một dòng `[đã gọi X: ok]` vào câu trả lời trong lịch sử. Bỏ ngay, vì model hoàn toàn tự viết được một dòng y hệt, lượt sau lại đọc nó như thật, thế là về lại vạch xuất phát.
 
-**Biên nhận chỉ do code sinh ra.** Kernel dựng biên nhận từ kết quả thật của lời gọi tool. Không có đường nào để chữ do model viết trở thành biên nhận.
-
-Đây cũng là lý do tôi không chọn cách đơn giản hơn là nối một dòng `[đã gọi X: ok]` vào câu trả lời trong lịch sử. Model hoàn toàn có thể tự viết ra một dòng cùng dạng, và lượt sau sẽ đọc nó như thật. Thế thì lại quay về điểm xuất phát.
-
-**Tool tự khai loại tác động.** Mỗi tool thuộc một trong ba loại:
+Tiếp theo, mỗi tool phải tự khai nó tác động kiểu gì:
 
 ```ts
 export type ToolEffect = 'read' | 'write' | 'outward';
@@ -150,55 +152,38 @@ export interface ActionReceipt {
 }
 ```
 
-Tool đọc không sinh biên nhận. Tool ghi và tool hướng ra ngoài luôn sinh biên nhận, kể cả khi lỗi, khi bị từ chối và khi đang chờ duyệt. Một biên nhận ghi "đã thử, lỗi" chính là thứ có thể ngăn ca của Mira ở lượt kế tiếp.
+Tool đọc thì không sinh receipt. Tool ghi và tool hướng ra ngoài thì lần nào cũng sinh, kể cả khi lỗi, bị từ chối hay đang chờ duyệt. Giả sử hôm đó Rose có một receipt ghi "đã thử, lỗi" thì ca "nắm trọn vẹn bối cảnh" đã có cơ hội bị chặn ở lượt kế tiếp.
 
-**Ba trạng thái không được lẫn vào nhau.** Thành công, thất bại và chưa làm là ba điều khác nhau. Không có biên nhận nghĩa là không có hành động có tác động nào được ghi nhận. Nó không được hiểu thành "đã làm nhưng quên ghi".
+Thành công, thất bại và chưa làm là ba trạng thái riêng. Không có receipt thì hiểu là không có hành động có tác động nào chạy, chứ không phải "làm rồi mà quên ghi".
 
-**Biên nhận nằm ở bảng riêng, và được đưa vào cuối prompt.** Biên nhận lưu theo từng cuộc trò chuyện, trong một bảng tách khỏi bảng tin nhắn. Mỗi lượt, kernel đưa các biên nhận gần đây vào một khối ở cuối prompt. Tiêu đề của khối nói rõ: đây là bản ghi tự động của hệ thống về những hành động đã chạy, và là nguồn đúng cho câu hỏi "đã làm hay chưa", kể cả khi người dùng dặn đừng dựa vào lịch sử chat.
+Receipt lưu theo từng cuộc trò chuyện, trong một bảng tách khỏi bảng tin nhắn. Mỗi lượt, kernel đưa các receipt gần đây vào một khối ở cuối prompt. Tiêu đề khối nói rõ đây là bản ghi tự động của hệ thống về các hành động đã chạy, muốn biết đã làm hay chưa thì tin khối này, kể cả khi người dùng dặn đừng dựa vào lịch sử chat.
 
-Đặt ở cuối prompt có hai cái lợi. Phần đầu prompt giữ nguyên qua các lượt nên [prefix cache](/writing/prompt-cache-mot-dong-ghep-chuoi) không bị ảnh hưởng. Và đó là chỗ model đọc ngay trước khi trả lời.
+Để ở cuối prompt thì phần đầu giữ nguyên qua các lượt, [prefix cache](/writing/prompt-cache-mot-dong-ghep-chuoi) không bị vỡ. Cuối prompt cũng là chỗ model đọc ngay trước khi trả lời.
 
-**Mức hiển thị do code quyết định.** Trong cuộc trò chuyện riêng, biên nhận có kèm tóm tắt nội dung. Trong nhóm, biên nhận chỉ còn giờ, tên tool và trạng thái. Người đọc trong nhóm là cả nhóm, và tôi không muốn giao chuyện giữ kín cho một lời dặn trong prompt.
+Mức hiển thị cũng do code quyết. Chat riêng thì receipt có kèm tóm tắt nội dung, còn trong nhóm thì chỉ còn giờ, tên tool và trạng thái. Trong nhóm ai cũng đọc được, mà chuyện giữ kín thì mình không muốn giao cho một câu dặn trong prompt.
 
 ::callout{type="insight" title="Nguyên tắc đứng sau thiết kế"}
-Phát hiện thì làm bằng code tất định. Phán đoán thì để cho model. "Hành động này đã chạy hay chưa" là một dữ kiện, và dữ kiện nên đến từ nơi đã thực hiện hành động, không đến từ nơi kể lại nó.
+Phát hiện thì làm bằng code tất định, phán đoán thì để cho model. "Hành động này đã chạy chưa" là dữ kiện, và dữ kiện nên lấy từ nơi đã chạy hành động, không lấy từ nơi kể lại nó.
 ::
 
-Đi kèm biên nhận là một câu ranh giới năng lực, đặt trong phần khung chung của mọi head: chỉ nói đã làm khi có kết quả tool thành công hoặc có biên nhận của hệ thống, việc không có tool tương ứng thì nói rõ là chưa làm được.
+Đi kèm receipt là một câu ranh giới năng lực, đặt trong phần khung chung của mọi head: chỉ nói đã làm khi có kết quả tool thành công hoặc có receipt của hệ thống, việc gì không có tool thì nói thẳng là chưa làm được.
 
-Câu này không kèm câu mẫu. Kinh nghiệm xương máu: model ở tầng giá thấp rất thích chép nguyên văn câu mẫu vào câu trả lời.
+Câu này cố ý không kèm câu mẫu. Model ở tầng giá rẻ rất thích bê nguyên câu mẫu vào câu trả lời, mình dính vụ này rồi.
 
-Một mình câu ranh giới thì sửa được ca thiếu tool. Nó không sửa được ca chối, vì không có biên nhận thì model vẫn chẳng có gì để dựa vào.
+Riêng câu ranh giới thì chỉ sửa được ca thiếu tool. Ca chối vẫn còn nguyên, vì không có receipt thì Rose vẫn chẳng có gì để dựa vào.
 
 ---
 
-## 4. Kết, và những điều tôi chưa biết
+## 4. Câu chuyện chưa dừng lại ở đó
 
-Tóm lại thì:
+Phần thiết kế ở mục 3 mới là một bản spec đã qua phản biện, **chưa có dòng code nào**. Số ở mục 2 là số thật trên log thật, còn receipt có hiệu quả hay không thì chưa có số nào.
 
-- Agent nhận vơ và agent chối việc đã làm là hai mặt của cùng một chỗ hỏng: lịch sử hội thoại chỉ giữ chữ.
-- Trên 267 lượt, tỉ lệ chung chỉ khoảng 2,2%, nhưng lỗi dồn vào đúng những lượt nhờ nhớ khi chưa có tool.
-- Guard regex đạt precision khoảng 50%, chỉ nên dùng làm số đo.
-- Hướng sửa là một bản ghi hành động do code viết, đặt ở nơi model đọc được.
+Mấy chỗ mình còn lo:
 
-Nhưng... câu chuyện chưa dừng lại ở đó.
+- Model có thể đọc nguyên khối receipt cho người dùng nghe, thay vì chỉ dùng làm căn cứ.
+- Nhiều hành động chạy sát giờ nhau thì model có thể ghép nhầm receipt với lượt chat.
+- 267 lượt này phần lớn là tư vấn y khoa, ít tool ghi. Head nào làm nhiều việc hơn có thể ra tỉ lệ khác.
 
-Tôi phải nói rõ một điều: phần thiết kế ở mục 3 mới là một bản spec đã qua phản biện, **chưa có dòng code nào**. Các con số ở mục 2 là số đo thật trên log thật. Còn hiệu quả của biên nhận thì chưa có số đo nào cả.
+Phép thử tiếp theo là ba cặp đối chứng nhỏ cho ca thiếu tool, ca chối và ca ghi lỗi, mỗi ca chạy có và không có receipt. Ca thiếu tool có tỉ lệ nền rất cao nên vài chục mẫu mỗi nhánh có lẽ đã đủ thấy khác biệt. Ca chối thì mình mới thấy đúng một lần, phải đo tỉ lệ nền trước rồi mới chọn được cỡ mẫu. Có số mình viết tiếp.
 
-Những điều tôi chưa kiểm chứng:
-
-- Model có thể đọc lại nguyên khối biên nhận cho người dùng nghe, thay vì chỉ dùng nó làm căn cứ.
-- Khi nhiều hành động xảy ra sát giờ nhau, model có thể ghép nhầm biên nhận với lượt hội thoại.
-- 267 lượt này phần lớn là tư vấn y khoa, ít tool ghi. Một head có nhiều hành động hơn có thể cho tỉ lệ khác.
-
-Phép thử tôi định chạy là ba cặp đối chứng nhỏ: ca thiếu tool, ca chối, ca ghi lỗi, mỗi ca có và không có cơ chế mới. Ca thiếu tool có tỉ lệ nền quan sát được rất cao, nên vài chục mẫu mỗi nhánh có thể đã đủ thấy khác biệt. Ca chối thì tôi mới có đúng một lần quan sát, phải đo tỉ lệ nền trước rồi mới chọn cỡ mẫu. Có số tôi sẽ viết tiếp.
-
-Còn bây giờ, quay lại câu nói tối hôm ấy.
-
-"E nắm được rồi a."
-
-Tôi không còn đọc nó như một lời nói dối nữa. Model không cố lừa ai. Nó chỉ làm đúng việc của một hệ thống sinh ngôn ngữ khi trí nhớ của nó được làm toàn bằng chữ: chọn câu hợp lý nhất với những chữ nó đang thấy.
-
-Một người trung thực vẫn cần sổ sách. Trí nhớ nào cũng cần một chỗ dựa nằm ngoài lời kể của chính nó.
-
-Với một con agent, chỗ dựa đó là tờ biên nhận.
+Còn câu "E nắm được rồi a" tối 30/9, giờ đọc lại mình không thấy Rose nói dối. Nó chỉ làm đúng việc của một cỗ máy sinh chữ có trí nhớ làm toàn bằng chữ: chọn câu hợp lý nhất với những gì đang thấy. Người thật thà mấy thì đi chuyển tiền vẫn phải giữ biên nhận.

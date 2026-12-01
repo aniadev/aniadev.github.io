@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { author, links, projects, journey, method } from '@/data/site'
+import { author, links, projects, journey, method, siteUrl } from '@/data/site'
 
 const { t } = useI18n()
 const { lt } = useLocaleText()
@@ -19,6 +19,16 @@ const featured = computed(() => {
 })
 
 const elsewhere = links.filter((l) => l.key !== 'email')
+
+usePageSeo(() => ({
+  description: t('seo.home'),
+  path: '/',
+  image: 'site',
+  jsonLd: [
+    { '@type': 'WebSite', '@id': `${siteUrl}/#website`, url: canonicalUrl('/'), name: `${author.name} (${author.nickname})`, inLanguage: ['vi', 'en'], publisher: { '@id': `${siteUrl}/#person` } },
+    personJsonLd(),
+  ],
+}))
 
 // The lead is a role line ("A | B | C"); each role stays on one line, wrapping only between roles.
 const roles = computed(() => t('home.lead').split('|').map((r) => r.trim()).filter(Boolean))

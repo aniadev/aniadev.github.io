@@ -103,5 +103,12 @@
     "notFoundBody": "Địa chỉ này không có trên phố. Có thể trang đã đổi đường dẫn.",
     "other": "Trang vừa gặp lỗi",
     "back": "Về đầu phố"
+  },
+  "seo": {
+    "home": "Phạm Hải (Ania), CTO VTechcom: Layer 2 trên Cardano (HydraOne, hydra-sdk, hexcore), AI Agent (medusa-ai) và các bài phân tích bảo mật, giao thức.",
+    "about": "Phạm Hải (Ania): kỹ sư Nhiệt - Lạnh Bách Khoa chuyển sang phần mềm, nay là CTO VTechcom, làm Layer 2 trên Cardano và nghiên cứu AI Agent.",
+    "projects": "Dự án của Phạm Hải: HydraOne, hydra-sdk, hexcore trên Hydra Layer 2 của Cardano, medusa-ai và các công cụ mã nguồn mở.",
+    "writing": "Bài viết của Phạm Hải về bảo mật on-chain, giao thức Cardano và Hydra, AI Agent và kỹ thuật phần mềm.",
+    "homeTitle": "Phạm Hải (Ania) · Blockchain Web3 Engineer, AI-Agent Researcher"
   }
 }

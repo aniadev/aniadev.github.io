@@ -36,6 +36,8 @@ Push to `main` → GitHub Actions builds and publishes to Pages. Pages source is
 
 ### Rendering
 
+SEO URLs use the trailing-slash form (`/about/`, `/writing/<slug>/`): GitHub Pages serves each prerendered route as a folder and 301s the bare path, so canonical, `og:url` and the sitemap point at the URL that answers 200. OG images are prerendered from `/og/<page>.png` and `/og/writing/<slug>.png`; a new post gets its card automatically on the next build.
+
 `ssr: true` + Nitro `prerender` (`nuxt.config.ts`) → every route renders to static HTML at build for SEO and link cards, then ships as a static site. There is no runtime server. Prerender entry routes are listed in `nitro.prerender.routes`; `crawlLinks` discovers the rest (including dynamic `writing/[...slug]`).
 
 ### Bilingual model - two distinct mechanisms
@@ -76,3 +78,5 @@ When adding user-facing text: a fixed label → i18n JSON; a piece of profile/po
 | A blog post | `content/writing/*.md` |
 | Post frontmatter schema | `content.config.ts` |
 | `kind` → enamel colour mapping | `app/composables/useKind.ts` |
+| Page title, description, canonical, Open Graph, JSON-LD | `usePageSeo()` in each page (`app/composables/usePageSeo.ts`); descriptions in i18n `seo.*` |
+| OG card design (one PNG per page and per post) | `server/routes/og/[...path].ts` (satori + resvg-wasm, fonts in `server/assets/og/`); routes listed in `nuxt.config.ts` `ogRoutes` |

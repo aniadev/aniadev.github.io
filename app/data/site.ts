@@ -9,7 +9,7 @@ export type LocaleText = Record<Locale, string>
 export const siteUrl = 'https://aniadev.github.io'
 
 export const author = {
-  name: 'Hải Phạm',
+  name: 'Phạm Hải',
   handle: 'aniadev',
   nickname: 'Ania',
   // Vietnamese order, as it is lettered on the home page street sign in both locales.

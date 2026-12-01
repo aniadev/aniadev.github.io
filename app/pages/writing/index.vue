@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { siteUrl } from '@/data/site'
 import type { Kind } from '@/composables/useKind'
 
 const { t, locale } = useI18n()
@@ -37,7 +38,19 @@ const filtered = computed(() => {
   })
 })
 
-useHead({ title: t('writing.title') })
+usePageSeo(() => ({
+  title: t('writing.title'),
+  description: t('seo.writing'),
+  path: '/writing',
+  image: 'writing',
+  jsonLd: {
+    '@type': 'Blog',
+    url: canonicalUrl('/writing'),
+    name: t('writing.title'),
+    author: { '@id': `${siteUrl}/#person` },
+    blogPost: localized.value.map((p: any) => ({ '@type': 'BlogPosting', headline: p.title, url: canonicalUrl(p.path), datePublished: String(p.date).slice(0, 10), inLanguage: p.lang })),
+  },
+}))
 </script>
 
 <template>

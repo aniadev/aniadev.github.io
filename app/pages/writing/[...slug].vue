@@ -39,53 +39,45 @@ const langName = computed(() => (post.value?.lang === 'vi' ? 'Tiếng Việt' : 
 const displayDate = computed(() => (post.value?.date ? String(post.value.date).slice(0, 10) : ''))
 const tocLinks = computed<any[]>(() => (post.value as any)?.body?.toc?.links ?? [])
 
-// SEO. The page URL is always the self URL; `canonical` in frontmatter (an abstract of an
-// external original) overrides it so search engines credit the full-length source.
-const pageUrl = computed(() => `${siteUrl}${route.path}`)
-const canonicalUrl = computed(() => post.value?.canonical || pageUrl.value)
-const ogLocale = computed(() => (post.value?.lang === 'en' ? 'en_US' : 'vi_VN'))
-const jsonLd = computed(() =>
-  JSON.stringify({
-    '@context': 'https://schema.org',
+// SEO. The self URL is the trailing-slash form GitHub Pages serves (see usePageSeo); a
+// `canonical` in frontmatter (an abstract of an external original) overrides it so search
+// engines credit the full-length source.
+const ogKey = computed(() => route.path.replace(/^\/+|\/+$/g, ''))
+usePageSeo(() => ({
+  title: post.value?.title,
+  description: post.value?.summary ?? t('seo.writing'),
+  path: route.path,
+  image: ogKey.value,
+  type: 'article',
+  lang: post.value?.lang,
+  canonical: post.value?.canonical || undefined,
+  jsonLd: {
     '@type': 'BlogPosting',
     headline: post.value?.title,
     description: post.value?.summary,
+    image: ogImageUrl(ogKey.value),
     datePublished: displayDate.value,
     inLanguage: post.value?.lang ?? 'vi',
     keywords: (post.value?.tags ?? []).join(', '),
-    url: pageUrl.value,
-    mainEntityOfPage: canonicalUrl.value,
-    author: { '@type': 'Person', name: author.name, url: siteUrl },
-    publisher: { '@type': 'Person', name: author.name, url: siteUrl },
-  }),
-)
+    articleSection: post.value?.kind ? kindLabel(post.value.kind as any) : undefined,
+    url: canonicalUrl(route.path),
+    mainEntityOfPage: post.value?.canonical || canonicalUrl(route.path),
+    isPartOf: { '@type': 'Blog', url: canonicalUrl('/writing') },
+    author: { '@id': `${siteUrl}/#person`, '@type': 'Person', name: author.name, url: canonicalUrl('/about') },
+    publisher: { '@id': `${siteUrl}/#person` },
+  },
+}))
 
 useHead(() => ({
   // The document language follows the post, not the UI locale: a `vi` post stays `lang="vi"`
   // even when the chrome is switched to English.
   htmlAttrs: { lang: post.value?.lang ?? locale.value },
-  title: post.value?.title,
   meta: [
-    { name: 'description', content: post.value?.summary },
-    { property: 'og:title', content: post.value?.title },
-    { property: 'og:description', content: post.value?.summary },
-    { property: 'og:type', content: 'article' },
-    { property: 'og:url', content: pageUrl.value },
-    { property: 'og:site_name', content: author.name },
-    { property: 'og:locale', content: ogLocale.value },
     { property: 'article:published_time', content: displayDate.value },
-    { property: 'article:author', content: author.name },
+    { property: 'article:author', content: canonicalUrl('/about') },
+    ...(post.value?.kind ? [{ property: 'article:section', content: kindLabel(post.value.kind as any) }] : []),
     ...(post.value?.tags ?? []).map((tag) => ({ property: 'article:tag', content: tag })),
-    { property: 'og:image', content: `${siteUrl}/og.png` },
-    { property: 'og:image:width', content: '1200' },
-    { property: 'og:image:height', content: '630' },
-    { name: 'twitter:card', content: 'summary_large_image' },
-    { name: 'twitter:image', content: `${siteUrl}/og.png` },
-    { name: 'twitter:title', content: post.value?.title },
-    { name: 'twitter:description', content: post.value?.summary },
   ],
-  link: [{ rel: 'canonical', href: canonicalUrl.value }],
-  script: [{ type: 'application/ld+json', innerHTML: jsonLd.value }],
 }))
 </script>
 

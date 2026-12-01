@@ -4,7 +4,25 @@ import { projects, lanes } from '@/data/site'
 const { t } = useI18n()
 const { lt } = useLocaleText()
 
-useHead({ title: t('projects.title') })
+usePageSeo(() => ({
+  title: t('projects.title'),
+  description: t('seo.projects'),
+  path: '/projects',
+  image: 'projects',
+  jsonLd: {
+    '@type': 'CollectionPage',
+    url: canonicalUrl('/projects'),
+    name: t('projects.title'),
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: projects.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: { '@type': 'SoftwareSourceCode', name: p.name, description: lt(p.summary), url: p.site ?? p.href, programmingLanguage: p.lang },
+      })),
+    },
+  },
+}))
 
 // Short label for a product link: the host, plus the path for package pages (npmjs.com/package/x).
 function hostOf(url: string) {

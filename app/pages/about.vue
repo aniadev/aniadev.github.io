@@ -4,7 +4,14 @@ import { author, links, experience, stack, credentials, journey, method } from '
 const { t } = useI18n()
 const { lt } = useLocaleText()
 
-useHead({ title: t('about.title') })
+usePageSeo(() => ({
+  title: t('about.title'),
+  description: t('seo.about'),
+  path: '/about',
+  image: 'about',
+  type: 'profile',
+  jsonLd: { '@type': 'ProfilePage', url: canonicalUrl('/about'), mainEntity: personJsonLd() },
+}))
 </script>
 
 <template>

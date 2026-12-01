@@ -1,4 +1,12 @@
 import tailwindcss from '@tailwindcss/vite'
+import { readdirSync } from 'node:fs'
+
+// One OG card per page and per post, prerendered to static PNGs by server/routes/og/[...path].ts.
+// The crawler only follows <a href>, so the image routes are listed here explicitly.
+const postSlugs = readdirSync('content/writing')
+  .filter((f) => f.endsWith('.md'))
+  .map((f) => f.replace(/\.md$/, ''))
+const ogRoutes = ['site', 'about', 'projects', 'writing', ...postSlugs.map((s) => `writing/${s}`)].map((k) => `/og/${k}.png`)
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -87,7 +95,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/writing', '/projects', '/about', '/404.html', '/sitemap.xml'],
+      routes: ['/', '/writing', '/projects', '/about', '/404.html', '/sitemap.xml', ...ogRoutes],
     },
   },
 

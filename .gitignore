@@ -99,3 +99,6 @@ sk*.jso
 # Playwright verification artifacts + local screenshots (dev only)
 .playwright-mcp/
 /*.png
+
+# Impeccable working material: downloaded reference images (review/, mocks/, questions/ ignore themselves)
+.impeccable/reference/

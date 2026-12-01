@@ -1,0 +1,668 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T09:23:39+00:00",
+  "title": "Design System: Phạm Hải - aniadev.github.io",
+  "extensions": {
+    "colorMeta": {
+      "wall": {
+        "role": "neutral",
+        "displayName": "Vôi vàng Hà Nội",
+        "canonical": "#dca63e",
+        "tonalRamp": [
+          "#130900",
+          "#342000",
+          "#583900",
+          "#7f5400",
+          "#a5770c",
+          "#c39e5f",
+          "#e0c79c",
+          "#fcecd4"
+        ]
+      },
+      "wall-deep": {
+        "role": "neutral",
+        "displayName": "Vôi trong bóng",
+        "canonical": "#c8912c",
+        "tonalRamp": [
+          "#130900",
+          "#341f00",
+          "#583800",
+          "#805300",
+          "#a67618",
+          "#c49e62",
+          "#e1c69e",
+          "#fcecd5"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Mực nâu đen",
+        "canonical": "#231a0c",
+        "tonalRamp": [
+          "#0d0b08",
+          "#28231d",
+          "#453f35",
+          "#655c4e",
+          "#897f6f",
+          "#aca397",
+          "#cfcac1",
+          "#f1eee9"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Mực nhạt",
+        "canonical": "#4a3513",
+        "tonalRamp": [
+          "#0f0a05",
+          "#2b2215",
+          "#4b3d28",
+          "#6e5a3d",
+          "#927d5d",
+          "#b3a289",
+          "#d5c9b7",
+          "#f5ede3"
+        ]
+      },
+      "enamel": {
+        "role": "primary",
+        "displayName": "Men cobalt",
+        "canonical": "#1b3f95",
+        "tonalRamp": [
+          "#040a1c",
+          "#122245",
+          "#243d74",
+          "#3759a6",
+          "#567dd0",
+          "#84a4e5",
+          "#b3cbf9",
+          "#e1efff"
+        ]
+      },
+      "enamel-deep": {
+        "role": "primary",
+        "displayName": "Cobalt sâu",
+        "canonical": "#142f72",
+        "tonalRamp": [
+          "#050b19",
+          "#16233f",
+          "#2a3e6a",
+          "#3f5b99",
+          "#5f7ec2",
+          "#8aa4d9",
+          "#b8cbf1",
+          "#e3efff"
+        ]
+      },
+      "enamel-ink": {
+        "role": "neutral",
+        "displayName": "Chữ men trắng",
+        "canonical": "#f3efe3",
+        "tonalRamp": [
+          "#0c0b09",
+          "#252420",
+          "#424039",
+          "#605d55",
+          "#838076",
+          "#a7a49d",
+          "#cccac5",
+          "#efeeeb"
+        ]
+      },
+      "enamel-soft": {
+        "role": "neutral",
+        "displayName": "Chữ men phụ",
+        "canonical": "#c9d2ea",
+        "tonalRamp": [
+          "#090b0f",
+          "#21242c",
+          "#3b3f4c",
+          "#575d6f",
+          "#788094",
+          "#9ea4b4",
+          "#c6cad6",
+          "#eceef5"
+        ]
+      },
+      "shutter-plate": {
+        "role": "secondary",
+        "displayName": "Men xanh cửa chớp",
+        "canonical": "#2f5d4b",
+        "tonalRamp": [
+          "#050d0a",
+          "#162821",
+          "#2a473b",
+          "#406757",
+          "#618b79",
+          "#8dad9f",
+          "#bad1c6",
+          "#e5f2ec"
+        ]
+      },
+      "rust": {
+        "role": "tertiary",
+        "displayName": "Men đỏ",
+        "canonical": "#a3261b",
+        "tonalRamp": [
+          "#1a0402",
+          "#42110c",
+          "#6e221a",
+          "#9e3529",
+          "#c95749",
+          "#e2897b",
+          "#f9b8ad",
+          "#ffe4dd"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Men trắng ngà",
+        "canonical": "#f4f0e6",
+        "tonalRamp": [
+          "#0c0b09",
+          "#252420",
+          "#42403a",
+          "#605d56",
+          "#838078",
+          "#a7a49e",
+          "#cccac6",
+          "#efeeec"
+        ]
+      },
+      "panel-ink": {
+        "role": "neutral",
+        "displayName": "Chữ tấm đọc",
+        "canonical": "#231a0c",
+        "tonalRamp": [
+          "#0d0b08",
+          "#28231d",
+          "#453f35",
+          "#655c4e",
+          "#897f6f",
+          "#aca397",
+          "#cfcac1",
+          "#f1eee9"
+        ]
+      },
+      "panel-soft": {
+        "role": "neutral",
+        "displayName": "Chữ phụ tấm đọc",
+        "canonical": "#6b5a3c",
+        "tonalRamp": [
+          "#0e0b05",
+          "#2a2317",
+          "#493e2b",
+          "#6a5b42",
+          "#8e7e62",
+          "#b0a38d",
+          "#d2c9ba",
+          "#f3eee5"
+        ]
+      },
+      "panel-line": {
+        "role": "neutral",
+        "displayName": "Đường kẻ tấm đọc",
+        "canonical": "#e2d9c4",
+        "tonalRamp": [
+          "#0d0b07",
+          "#27241c",
+          "#443f34",
+          "#645d4d",
+          "#87806e",
+          "#aaa496",
+          "#cecac0",
+          "#f1eee8"
+        ]
+      },
+      "kind-security": {
+        "role": "tertiary",
+        "displayName": "Men loại: bảo mật",
+        "canonical": "#a3261b",
+        "tonalRamp": [
+          "#1a0402",
+          "#42110c",
+          "#6e221a",
+          "#9e3529",
+          "#c95749",
+          "#e2897b",
+          "#f9b8ad",
+          "#ffe4dd"
+        ]
+      },
+      "kind-protocol": {
+        "role": "tertiary",
+        "displayName": "Men loại: giao thức",
+        "canonical": "#2f5d4b",
+        "tonalRamp": [
+          "#050d0a",
+          "#162821",
+          "#2a473b",
+          "#406757",
+          "#618b79",
+          "#8dad9f",
+          "#bad1c6",
+          "#e5f2ec"
+        ]
+      },
+      "kind-engineering": {
+        "role": "tertiary",
+        "displayName": "Men loại: kỹ thuật",
+        "canonical": "#1b3f95",
+        "tonalRamp": [
+          "#040a1c",
+          "#122245",
+          "#243d74",
+          "#3759a6",
+          "#567dd0",
+          "#84a4e5",
+          "#b3cbf9",
+          "#e1efff"
+        ]
+      },
+      "kind-ai": {
+        "role": "tertiary",
+        "displayName": "Men loại: AI",
+        "canonical": "#8a5a12",
+        "tonalRamp": [
+          "#120901",
+          "#331f06",
+          "#563910",
+          "#7d541b",
+          "#a3763d",
+          "#c19d73",
+          "#dfc6a9",
+          "#fbecdb"
+        ]
+      },
+      "kind-note": {
+        "role": "tertiary",
+        "displayName": "Men loại: ghi chú",
+        "canonical": "#5b4a2e",
+        "tonalRamp": [
+          "#0e0b06",
+          "#2a2317",
+          "#493e2c",
+          "#6a5b43",
+          "#8e7e63",
+          "#b0a38e",
+          "#d3c9ba",
+          "#f3eee5"
+        ]
+      },
+      "curb": {
+        "role": "neutral",
+        "displayName": "Lề đường",
+        "canonical": "#231a0c",
+        "tonalRamp": [
+          "#0d0b08",
+          "#28231d",
+          "#453f35",
+          "#655c4e",
+          "#897f6f",
+          "#aca397",
+          "#cfcac1",
+          "#f1eee9"
+        ]
+      },
+      "night-wall": {
+        "role": "neutral",
+        "displayName": "Tường ban đêm",
+        "canonical": "#18130b",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262420",
+          "#433f39",
+          "#625d54",
+          "#857f76",
+          "#a9a49c",
+          "#cdcac5",
+          "#f0eeeb"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Chữ ban đêm",
+        "canonical": "#ecdfc4",
+        "tonalRamp": [
+          "#0d0b07",
+          "#28231a",
+          "#463f30",
+          "#665c48",
+          "#8a7f69",
+          "#aca492",
+          "#d0cabd",
+          "#f2eee7"
+        ]
+      },
+      "night-ink-soft": {
+        "role": "neutral",
+        "displayName": "Chữ phụ ban đêm",
+        "canonical": "#b9a785",
+        "tonalRamp": [
+          "#0e0b05",
+          "#2a2316",
+          "#493e2b",
+          "#6a5c40",
+          "#8e7e61",
+          "#afa38c",
+          "#d2c9b9",
+          "#f3eee4"
+        ]
+      },
+      "night-enamel": {
+        "role": "primary",
+        "displayName": "Men cobalt ban đêm",
+        "canonical": "#2a4fb0",
+        "tonalRamp": [
+          "#040a1d",
+          "#112148",
+          "#233b78",
+          "#3558ac",
+          "#547bd7",
+          "#82a3eb",
+          "#b2cafd",
+          "#e0efff"
+        ]
+      },
+      "night-panel": {
+        "role": "neutral",
+        "displayName": "Tấm đọc ban đêm",
+        "canonical": "#221b10",
+        "tonalRamp": [
+          "#0d0b08",
+          "#27231e",
+          "#443f37",
+          "#645c51",
+          "#877f73",
+          "#aaa49a",
+          "#cecac3",
+          "#f1eeea"
+        ]
+      },
+      "night-signal": {
+        "role": "primary",
+        "displayName": "Liên kết ban đêm",
+        "canonical": "#8fa6e6",
+        "tonalRamp": [
+          "#070b16",
+          "#1b233a",
+          "#313e62",
+          "#4a5b8e",
+          "#6a7eb5",
+          "#93a3cf",
+          "#becae9",
+          "#e7eeff"
+        ]
+      },
+      "night-curb": {
+        "role": "neutral",
+        "displayName": "Lề đường ban đêm",
+        "canonical": "#0d0a05",
+        "tonalRamp": [
+          "#0c0b09",
+          "#252421",
+          "#423f3a",
+          "#615d56",
+          "#848078",
+          "#a7a49e",
+          "#cccac6",
+          "#efeeec"
+        ]
+      },
+      "night-kind-note": {
+        "role": "tertiary",
+        "displayName": "Men ghi chú ban đêm",
+        "canonical": "#6a5634",
+        "tonalRamp": [
+          "#0f0a05",
+          "#2b2315",
+          "#4a3e29",
+          "#6c5b3e",
+          "#907d5e",
+          "#b2a28a",
+          "#d4c9b8",
+          "#f4eee3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Chữ biển tên phố",
+        "purpose": "Tên trên biển tên phố hero; trang con dùng 2.4-4.25rem."
+      },
+      "headline": {
+        "displayName": "Tiêu đề section",
+        "purpose": "Tiêu đề section trên tường và trên biển lớn, in hoa."
+      },
+      "title": {
+        "displayName": "Tiêu đề mục",
+        "purpose": "Tên dự án, chặng, bước; line-height 1.12 khi có thể xuống dòng; tiêu đề bài giữ chữ thường."
+      },
+      "plate-label": {
+        "displayName": "Chữ kẻ biển",
+        "purpose": "Nút, điều hướng, nhãn loại bài, chip lọc, liên kết hành động."
+      },
+      "lead": {
+        "displayName": "Câu giới thiệu",
+        "purpose": "Câu dẫn trên tường, tối đa khoảng 31ch."
+      },
+      "body": {
+        "displayName": "Chữ đọc",
+        "purpose": "Thân bài trên tấm đọc, tối đa 44rem."
+      },
+      "mono": {
+        "displayName": "Địa chỉ",
+        "purpose": "Breadcrumb, ngày, phút đọc, handle, tag, code."
+      }
+    },
+    "shadows": [
+      {
+        "name": "plate",
+        "value": "inset 0 1px 0 rgba(255,255,255,.22), inset 0 -2px 0 rgba(0,0,0,.22), 0 2px 2px -1px rgba(30,18,2,.35), 0 14px 24px -14px rgba(30,18,2,.6)",
+        "purpose": "Mọi biển men treo trên tường."
+      },
+      {
+        "name": "plate-night",
+        "value": "inset 0 1px 0 rgba(255,255,255,.2), inset 0 -2px 0 rgba(0,0,0,.3), 0 0 0 1px rgba(0,0,0,.4), 0 16px 28px -16px rgba(0,0,0,.9)",
+        "purpose": "Biển men ban đêm."
+      },
+      {
+        "name": "panel",
+        "value": "inset 0 1px 0 rgba(255,255,255,.6), 0 2px 2px -1px rgba(30,18,2,.18), 0 22px 40px -28px rgba(30,18,2,.55)",
+        "purpose": "Tấm đọc men trắng ngà."
+      },
+      {
+        "name": "panel-night",
+        "value": "inset 0 1px 0 rgba(255,255,255,.04), 0 0 0 1px rgba(0,0,0,.4), 0 22px 40px -28px rgba(0,0,0,.9)",
+        "purpose": "Tấm đọc ban đêm."
+      },
+      {
+        "name": "rivet",
+        "value": "0 1px 1px rgba(0,0,0,.45)",
+        "purpose": "Đầu đinh tán thép 8px."
+      },
+      {
+        "name": "night-lamp",
+        "value": "radial-gradient(55% 45% at 28% 22%, rgba(255,196,120,.075), transparent 72%)",
+        "purpose": "Nguồn sáng duy nhất ban đêm, phủ cố định lên tường."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-plate",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Mọi chuyển động của biển: nâng, treo, lắc."
+      },
+      {
+        "name": "hang",
+        "value": "1.15s; -6deg → 3.2deg → -1.4deg → 0.5deg → 0; delay i*90ms + 120ms; origin 50% 0.6rem",
+        "purpose": "Biển số nhà hero treo lên một lần khi tải trang, theo thứ tự số nhà."
+      },
+      {
+        "name": "swing",
+        "value": "0.8s; 0 → 3deg → -1.8deg → 0.7deg → 0; origin 50% 0.6rem",
+        "purpose": "Biển lắc quanh đinh tán khi hover/focus mục chứa nó."
+      },
+      {
+        "name": "plate-lift",
+        "value": "translateY(-2px) 0.25s; active translateY(1px)",
+        "purpose": "Biển bấm được (nút, liên kết dạng biển)."
+      },
+      {
+        "name": "underline-fade",
+        "value": "text-decoration-color 0.2s",
+        "purpose": "Gạch chân hiện ra khi hover liên kết chữ."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Nút biển men",
+      "kind": "button",
+      "refersTo": "button-plate",
+      "description": "Hành động chính (Liên hệ làm việc): biển cobalt, nâng 2px khi hover.",
+      "html": "<a class=\"ds-plate ds-plate-type ds-btn\" href=\"#\">Liên hệ làm việc <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a>",
+      "css": ".ds-plate{position:relative;border-radius:var(--plate-r,0.9rem);background-color:var(--color-enamel,#1b3f95);background-image:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,0) 38%,rgba(0,0,0,.08));color:var(--color-enamel-ink,#f3efe3);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.22),0 2px 2px -1px rgba(30,18,2,.35),0 14px 24px -14px rgba(30,18,2,.6);}.ds-plate::after{content:'';position:absolute;inset:var(--keyline,6px);border:2px solid currentColor;border-radius:calc(var(--plate-r,0.9rem) - var(--keyline,6px) + 2px);opacity:.92;pointer-events:none;}.ds-rivet{position:absolute;width:8px;height:8px;border-radius:999px;background:radial-gradient(circle at 35% 30%,#f1f3f6 0 25%,#a9b0bb 55%,#6d7480 100%);box-shadow:0 1px 1px rgba(0,0,0,.45);z-index:1;}.ds-plate-type{font-family:'Big Shoulders','Be Vietnam Pro',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;line-height:.92;}.ds-btn{display:inline-flex;align-items:center;gap:.75rem;padding:1.3rem 1.75rem 1.15rem;font-size:1.35rem;text-decoration:none;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s;}.ds-btn:hover{transform:translateY(-2px);}.ds-btn:active{transform:translateY(1px);}.ds-btn:focus-visible{outline:3px solid #231a0c;outline-offset:3px;}"
+    },
+    {
+      "name": "Biển tên phố",
+      "kind": "custom",
+      "refersTo": "button-plate",
+      "description": "H1 của mọi trang chính: biển cobalt nghiêng -1deg, hai đinh tán, chữ loại phố nằm trong heading.",
+      "html": "<div class=\"ds-plate ds-street\"><span class=\"ds-rivet\" style=\"left:14px;top:50%;margin-top:-4px\"></span><span class=\"ds-rivet\" style=\"right:14px;top:50%;margin-top:-4px\"></span><h1 class=\"ds-plate-type ds-street__name\"><span class=\"ds-street__type\">Phố&nbsp;</span>Phạm Hải</h1><p class=\"ds-plate-type ds-street__sub\">Ania · Hà Nội</p></div>",
+      "css": ".ds-plate{position:relative;border-radius:var(--plate-r,0.9rem);background-color:var(--color-enamel,#1b3f95);background-image:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,0) 38%,rgba(0,0,0,.08));color:var(--color-enamel-ink,#f3efe3);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.22),0 2px 2px -1px rgba(30,18,2,.35),0 14px 24px -14px rgba(30,18,2,.6);}.ds-plate::after{content:'';position:absolute;inset:var(--keyline,6px);border:2px solid currentColor;border-radius:calc(var(--plate-r,0.9rem) - var(--keyline,6px) + 2px);opacity:.92;pointer-events:none;}.ds-rivet{position:absolute;width:8px;height:8px;border-radius:999px;background:radial-gradient(circle at 35% 30%,#f1f3f6 0 25%,#a9b0bb 55%,#6d7480 100%);box-shadow:0 1px 1px rgba(0,0,0,.45);z-index:1;}.ds-plate-type{font-family:'Big Shoulders','Be Vietnam Pro',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;line-height:.92;}.ds-street{--plate-r:1.1rem;--keyline:9px;display:inline-block;transform:rotate(-1deg);padding:2rem 3rem 1.8rem;}.ds-street__name{margin:0;font-weight:900;letter-spacing:.015em;font-size:4.5rem;line-height:.86;white-space:nowrap;}.ds-street__type{font-size:.36em;letter-spacing:.26em;vertical-align:.95em;}.ds-street__sub{margin:.9rem 0 0;font-weight:700;letter-spacing:.24em;color:var(--color-enamel-soft,#c9d2ea);font-size:1.1rem;}"
+    },
+    {
+      "name": "Số nhà",
+      "kind": "custom",
+      "refersTo": "house-number-lg",
+      "description": "Biển vuông một đinh tán; số thứ tự hai chữ số. Lắc quanh đinh tán khi hover/focus.",
+      "html": "<a class=\"ds-house\" href=\"#\"><span class=\"ds-plate ds-plate-type ds-num\"><span class=\"ds-rivet\" style=\"left:50%;margin-left:-4px;top:7px\"></span>01</span><span class=\"ds-house__name\">HydraOne</span></a>",
+      "css": ".ds-plate{position:relative;border-radius:var(--plate-r,0.9rem);background-color:var(--color-enamel,#1b3f95);background-image:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,0) 38%,rgba(0,0,0,.08));color:var(--color-enamel-ink,#f3efe3);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.22),0 2px 2px -1px rgba(30,18,2,.35),0 14px 24px -14px rgba(30,18,2,.6);}.ds-plate::after{content:'';position:absolute;inset:var(--keyline,6px);border:2px solid currentColor;border-radius:calc(var(--plate-r,0.9rem) - var(--keyline,6px) + 2px);opacity:.92;pointer-events:none;}.ds-rivet{position:absolute;width:8px;height:8px;border-radius:999px;background:radial-gradient(circle at 35% 30%,#f1f3f6 0 25%,#a9b0bb 55%,#6d7480 100%);box-shadow:0 1px 1px rgba(0,0,0,.45);z-index:1;}.ds-plate-type{font-family:'Big Shoulders','Be Vietnam Pro',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;line-height:.92;}@keyframes ds-swing{0%{transform:rotate(0)}25%{transform:rotate(3deg)}50%{transform:rotate(-1.8deg)}75%{transform:rotate(.7deg)}100%{transform:rotate(0)}}.ds-house{display:inline-flex;align-items:center;gap:1.5rem;color:#231a0c;text-decoration:none;}.ds-num{display:inline-flex;align-items:center;justify-content:center;width:6.25rem;height:6.25rem;font-size:3.9rem;font-weight:900;letter-spacing:.02em;padding-top:.12em;font-variant-numeric:tabular-nums;transform-origin:50% .6rem;}.ds-house:hover .ds-num,.ds-house:focus-visible .ds-num{animation:ds-swing .8s cubic-bezier(.22,1,.36,1);}.ds-house__name{font-family:'Big Shoulders',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:2.1rem;text-decoration:underline 3px transparent;text-underline-offset:.16em;transition:text-decoration-color .2s;}.ds-house:hover .ds-house__name{text-decoration-color:currentColor;}"
+    },
+    {
+      "name": "Nhãn loại bài",
+      "kind": "chip",
+      "refersTo": "kind-tag",
+      "description": "Biển nhỏ nền màu men của loại bài.",
+      "html": "<span class=\"ds-plate ds-kind\" style=\"background-color:#5b4a2e\">Ghi chú</span> <span class=\"ds-plate ds-kind\" style=\"background-color:#a3261b\">Bảo mật</span> <span class=\"ds-plate ds-kind\" style=\"background-color:#2f5d4b\">Giao thức</span> <span class=\"ds-plate ds-kind\" style=\"background-color:#8a5a12\">AI Agent</span>",
+      "css": ".ds-plate{position:relative;border-radius:var(--plate-r,0.9rem);background-color:var(--color-enamel,#1b3f95);background-image:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,0) 38%,rgba(0,0,0,.08));color:var(--color-enamel-ink,#f3efe3);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.22),0 2px 2px -1px rgba(30,18,2,.35),0 14px 24px -14px rgba(30,18,2,.6);}.ds-plate::after{content:'';position:absolute;inset:var(--keyline,6px);border:2px solid currentColor;border-radius:calc(var(--plate-r,0.9rem) - var(--keyline,6px) + 2px);opacity:.92;pointer-events:none;}.ds-rivet{position:absolute;width:8px;height:8px;border-radius:999px;background:radial-gradient(circle at 35% 30%,#f1f3f6 0 25%,#a9b0bb 55%,#6d7480 100%);box-shadow:0 1px 1px rgba(0,0,0,.45);z-index:1;}.ds-plate-type{font-family:'Big Shoulders','Be Vietnam Pro',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;line-height:.92;}.ds-kind{--plate-r:.55rem;display:inline-flex;align-items:center;padding:.28rem .7rem .24rem;font-family:'Big Shoulders',sans-serif;font-weight:800;font-size:.82rem;line-height:1;letter-spacing:.08em;text-transform:uppercase;color:#f6f2e7;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 1px 1px rgba(30,18,2,.3);}.ds-kind::after{inset:2.5px;border-width:1px;border-radius:.38rem;}"
+    },
+    {
+      "name": "Chip lọc",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Lọc loại bài trên tường; khi bật mang màu men.",
+      "html": "<button class=\"ds-filter ds-filter--on\">Tất cả</button> <button class=\"ds-filter\">Bảo mật</button>",
+      "css": ".ds-filter{border:1.5px solid rgba(35,26,12,.4);border-radius:.5rem;background:transparent;padding:.38rem .8rem .3rem;font-family:'Big Shoulders',sans-serif;font-weight:800;font-size:.95rem;line-height:1;letter-spacing:.08em;text-transform:uppercase;color:#231a0c;cursor:pointer;transition:background-color .2s,border-color .2s;}.ds-filter:hover{border-color:#231a0c;}.ds-filter:focus-visible{outline:3px solid #231a0c;outline-offset:3px;}.ds-filter--on{background:#1b3f95;border-color:#1b3f95;color:#f6f2e7;}"
+    },
+    {
+      "name": "Ô tìm kiếm",
+      "kind": "input",
+      "refersTo": "filter-chip",
+      "description": "Không nền, gạch dưới 2px màu mực.",
+      "html": "<label class=\"ds-search\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input type=\"search\" placeholder=\"Tìm bài viết\"></label>",
+      "css": ".ds-search{display:flex;align-items:center;gap:.6rem;max-width:24rem;border-bottom:2px solid rgba(35,26,12,.45);color:#4a3513;transition:border-color .2s;}.ds-search:focus-within{border-color:#231a0c;}.ds-search input{width:100%;border:0;background:transparent;padding:.25rem 0;font:400 1rem 'Be Vietnam Pro',sans-serif;color:#231a0c;outline:none;}.ds-search input::placeholder{color:#4a3513;}"
+    },
+    {
+      "name": "Điều hướng header",
+      "kind": "nav",
+      "refersTo": "site-footer",
+      "description": "Plate label trên tường, trang đang mở gạch chân 3px màu mực.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" class=\"ds-nav__link ds-nav__link--on\">Dự án</a><a href=\"#\" class=\"ds-nav__link\">Bài viết</a><a href=\"#\" class=\"ds-nav__link\">Giới thiệu</a></nav>",
+      "css": ".ds-nav{display:flex;gap:.75rem;}.ds-nav__link{padding:.5rem;font-family:'Big Shoulders',sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:.07em;text-transform:uppercase;color:#4a3513;text-decoration:underline 3px transparent;text-underline-offset:.35em;transition:color .2s,text-decoration-color .2s;}.ds-nav__link:hover{color:#231a0c;text-decoration-color:rgba(35,26,12,.3);}.ds-nav__link:focus-visible{outline:3px solid #231a0c;outline-offset:3px;}.ds-nav__link--on{color:#231a0c;text-decoration-color:#231a0c;}"
+    },
+    {
+      "name": "Tấm đọc với hàng bài viết",
+      "kind": "card",
+      "refersTo": "reading-panel",
+      "description": "Tấm men trắng ngà; mỗi hàng là một nhà với số nhà nhỏ.",
+      "html": "<div class=\"ds-panel\"><a class=\"ds-row\" href=\"#\"><span class=\"ds-plate ds-plate-type ds-sm\"><span class=\"ds-rivet\" style=\"left:50%;margin-left:-4px;top:2px;transform:scale(.6)\"></span>16</span><span><span class=\"ds-row__title\">Khi máy móc giải phóng lao động</span><span class=\"ds-row__meta\">2026-11-09 · 11 phút đọc</span></span></a></div>",
+      "css": ".ds-plate{position:relative;border-radius:var(--plate-r,0.9rem);background-color:var(--color-enamel,#1b3f95);background-image:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,0) 38%,rgba(0,0,0,.08));color:var(--color-enamel-ink,#f3efe3);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.22),0 2px 2px -1px rgba(30,18,2,.35),0 14px 24px -14px rgba(30,18,2,.6);}.ds-plate::after{content:'';position:absolute;inset:var(--keyline,6px);border:2px solid currentColor;border-radius:calc(var(--plate-r,0.9rem) - var(--keyline,6px) + 2px);opacity:.92;pointer-events:none;}.ds-rivet{position:absolute;width:8px;height:8px;border-radius:999px;background:radial-gradient(circle at 35% 30%,#f1f3f6 0 25%,#a9b0bb 55%,#6d7480 100%);box-shadow:0 1px 1px rgba(0,0,0,.45);z-index:1;}.ds-plate-type{font-family:'Big Shoulders','Be Vietnam Pro',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;line-height:.92;}.ds-panel{background:#f4f0e6;color:#231a0c;border-radius:1rem;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 2px -1px rgba(30,18,2,.18),0 22px 40px -28px rgba(30,18,2,.55);}.ds-row{display:grid;grid-template-columns:auto 1fr;gap:1.5rem;padding:1.5rem 1.75rem;color:inherit;text-decoration:none;transition:background-color .2s;}.ds-row:hover{background:rgba(220,166,62,.09);}.ds-sm{--plate-r:.55rem;--keyline:3.5px;display:inline-flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;font-size:1.35rem;font-weight:900;padding-top:.26em;}.ds-row__title{display:block;font-family:'Big Shoulders',sans-serif;font-weight:800;font-size:1.7rem;line-height:1.15;text-decoration:underline 2px transparent;text-underline-offset:.18em;transition:text-decoration-color .2s;}.ds-row:hover .ds-row__title{text-decoration-color:#1b3f95;}.ds-row__meta{display:block;margin-top:.8rem;font:400 .75rem 'JetBrains Mono',monospace;color:#6b5a3c;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Biển số nhà Hà Nội",
+    "overview": "**Creative North Star: \"Biển số nhà Hà Nội\"**\n\nCả trang là một con phố Hà Nội. Nền là bức tường quét vôi vàng phủ kín màn hình, có hạt vôi mịn và vài mảng loang lớn. Mọi thứ cần gọi tên (tên người, số nhà, hành động chính, nhãn loại bài) được cắt từ một khuôn biển men duy nhất: men cobalt, viền trắng chạy bên trong, đinh tán thép. Đọc dài thì chuyển sang tấm men trắng ngà đặt trên tường. Sự lặp lại của một khuôn biển chính là thước đo của trang.\n\nMật độ thoáng, nhịp dọc rõ: mỗi khối nội dung là một dãy số nhà chạy theo một trục dọc (dự án, chặng đường, cách làm việc, bài viết). Số nhà mang nghĩa địa chỉ, không phải trang trí: thứ tự ưu tiên dự án, thứ tự chặng, thứ tự đăng bài. Đường dẫn bài viết hiển thị như địa chỉ lồng nhau (số · ngõ · phố).",
+    "keyCharacteristics": [
+      "Tường vôi vàng phủ toàn trang, có texture hạt và mảng loang từ chính sắc tố của tường.",
+      "Một khuôn biển men duy nhất (viền trắng trong, đinh tán) cho tên phố, số nhà, nút, nhãn loại bài và các khối nhấn.",
+      "Chữ biển Big Shoulders in hoa; chữ đọc Be Vietnam Pro; địa chỉ, ngày tháng, số liệu bằng JetBrains Mono.",
+      "Biển treo trên đinh tán: lắc nhẹ khi hover/focus, treo lên một lần theo thứ tự số nhà khi tải trang.",
+      "Đọc dài trên tấm men trắng ngà; đêm là phố tối với một ngọn đèn."
+    ],
+    "rules": [
+      {
+        "name": "The One Template Rule",
+        "body": "Mọi biển trên phố cắt từ một khuôn: nền men, viền trắng chạy bên trong cách mép 3.5-9px, góc bo theo cỡ biển, đinh tán thép. Một vùng cobalt lớn chỉ được xuất hiện khi nó là một biển đầy đủ (viền trong và đinh tán).",
+        "section": "colors"
+      },
+      {
+        "name": "The Pigment Rule",
+        "body": "Chữ phụ và đường kẻ pha từ mực của tường (rgba của ink) hoặc từ men, không dùng xám trung tính.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Lamp Rule",
+        "body": "Ban đêm có đúng một nguồn sáng: một vệt radial ấm mờ (độ đục khoảng 7.5%) ở góc trên trái, phía trên biển tên phố. Không glow quanh biển, không viền phát sáng.",
+        "section": "colors"
+      },
+      {
+        "name": "The Diacritic Clearance Rule",
+        "body": "Heading Big Shoulders nào có thể xuống dòng thì line-height không thấp hơn 1.12 (tiêu đề bài trong danh sách 1.15) để dấu tiếng Việt không chạm dòng trên. Line-height dưới 1 chỉ dành cho tên trên biển tên phố, nơi tên được giữ trên một dòng. Cụm từ không được tách dòng thì nối bằng khoảng trắng không ngắt (non-breaking space) ngay trong nội dung.",
+        "section": "typography"
+      },
+      {
+        "name": "The Plate Lettering Rule",
+        "body": "Chữ in hoa Big Shoulders chỉ dành cho thứ được \"kẻ biển\": tên, tiêu đề, nhãn, hành động. Đoạn văn không bao giờ in hoa.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Is An Address Rule",
+        "body": "JetBrains Mono chỉ dùng cho địa chỉ, ngày, con số, handle và code. Không dùng mono làm giọng trang trí cho tiêu đề hay đoạn văn.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Eyebrow Rule",
+        "body": "Không đặt nhãn nhỏ in hoa phía trên heading. Phần phụ của tên (như \"Phố\") nằm trong chính heading, cỡ nhỏ hơn. Breadcrumb địa chỉ trên tiêu đề bài là điều hướng có liên kết, không phải nhãn trang trí.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hung Plate Rule",
+        "body": "Bóng đổ luôn rơi thẳng xuống tường từ một vật được treo; không có bóng lệch cứng (offset shadow) và không có card nổi lơ lửng.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do cắt mọi biển mới từ khuôn biển men: nền men, viền trắng bên trong, đinh tán, bóng \"Biển men\".",
+      "Do dùng số nhà cho mọi dãy có thứ tự (dự án theo ưu tiên Hydra > medusa-ai > OSS, chặng đường, bước làm việc, bài viết theo thứ tự đăng với bài cũ nhất là 01).",
+      "Do giữ line-height từ 1.12 cho heading có thể xuống dòng và nối cụm từ bằng khoảng trắng không ngắt.",
+      "Do đặt văn bản đọc dài lên tấm men trắng ngà, tối đa 44rem, line-height 1.78.",
+      "Do giữ chữ phụ pha từ mực của tường hoặc từ men (ink-soft, panel-soft, enamel-soft).",
+      "Do cho biển treo và lắc quanh đinh tán (tâm xoay 50% 0.6rem) và tắt chuyển động khi người dùng chọn giảm chuyển động.",
+      "Do giữ ban đêm có một nguồn sáng duy nhất và giữ men loại bài ở tông sâu để chữ trắng đủ tương phản."
+    ],
+    "donts": [
+      "Don't đặt nhãn nhỏ in hoa (eyebrow, kicker) phía trên heading.",
+      "Don't dùng thanh màu một bên (border-left hoặc border-right có màu nhấn) cho card, callout hay trích dẫn; hộp có viền thì viền đủ bốn cạnh.",
+      "Don't tô một vùng section bằng cobalt nếu nó không phải một biển đầy đủ có viền trong và đinh tán.",
+      "Don't dùng màu xám trung tính, glow, hay bóng lệch cứng.",
+      "Don't dùng JetBrains Mono làm giọng trang trí cho tiêu đề hay đoạn văn.",
+      "Don't dùng mẫu hero tối với lưới thẻ dự án."
+    ]
+  }
+}

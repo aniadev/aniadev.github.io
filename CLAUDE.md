@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Personal site + bilingual (VI/EN) writing notebook for Phạm Hải (aniadev). Static-generated Nuxt 4 app deployed to GitHub Pages at the domain root. Swiss-minimal design; forensic-security and protocol-engineering essays.
+Personal site + bilingual (VI/EN) writing notebook for Phạm Hải (aniadev). Static-generated Nuxt 4 app deployed to GitHub Pages at the domain root. Visual world "Biển số nhà Hà Nội" (Hanoi enamel street plates on an ochre wall; see `DESIGN.md`, product truth in `PRODUCT.md`); forensic-security and protocol-engineering essays.
 
 ## Commands
 
@@ -44,7 +44,7 @@ This is the core concept to understand. "Bilingual" is handled two different way
 
 1. **UI strings** live in `i18n/locales/{vi,en}.json`, read with `t('key')`. i18n uses `strategy: 'no_prefix'` - a *single* set of routes; switching locale swaps strings in place (no `/en/...` paths). Locale persists in the `ph-lang` cookie.
 2. **Structured data** (identity, links, focus areas, projects, experience) lives in `app/data/site.ts` as `{ vi, en }` (`LocaleText`) objects, resolved via the `useLocaleText()` composable's `lt()` helper against the active locale.
-3. **Posts** are *not* translated in place. Each Markdown file declares its own `lang` in frontmatter, and list/index pages **filter** to `p.lang === locale.value` (see `app/pages/writing/index.vue`). A post whose `lang` differs from the active locale is still reachable directly and shows a translation note.
+3. **Posts** are *not* translated in place. Each Markdown file declares its own `lang` in frontmatter, and list/index pages show every live post with the active locale's posts first and the rest badged with their language (`usePostOrder()` in `app/composables/usePostOrder.ts`). Each post has a fixed house number by publishing order (`houseNumbers()`, oldest = 01, same in both locales). A post whose `lang` differs from the active locale shows a translation note.
 
 When adding user-facing text: a fixed label → i18n JSON; a piece of profile/portfolio data → `site.ts` `LocaleText`; long-form prose → a Markdown post with a `lang`.
 
@@ -52,8 +52,8 @@ When adding user-facing text: a fixed label → i18n JSON; a piece of profile/po
 
 - Single `writing` collection defined in `content.config.ts` with a Zod frontmatter schema. Posts are `content/writing/*.md`.
 - Query with `queryCollection('writing')` inside `useAsyncData` (see the writing index and `[...slug].vue`).
-- Frontmatter fields: `lang` (vi|en), `date`, `summary`, `tags[]`, `kind`, `readingTime?`, `featured`, `canonical?`, `draft`. `draft: true` and locale mismatch are filtered in the page layer, not the query.
-- `kind` (`security | protocol | engineering | ai | note`) drives the accent color via `useKind()` / `app/composables/useKind.ts`. Some posts are abstracts that point to an external `canonical` original.
+- Frontmatter fields: `lang` (vi|en), `date`, `summary`, `tags[]`, `kind`, `readingTime?`, `featured`, `canonical?`, `draft`. `draft: true` is filtered in the page layer, not the query.
+- `kind` (`security | protocol | engineering | ai | note`) drives the enamel colour of its tag plate via `useKind()` / `app/composables/useKind.ts`. Some posts are abstracts that point to an external `canonical` original.
 - MDC components available in posts: `::callout{type="danger|insight|warning|note" title="…"}` and `::figure{src alt caption}`, implemented in `app/components/content/`.
 - Code highlighting is Shiki dual-theme (`github-light`/`github-dark`); the language allowlist is in `nuxt.config.ts` under `content.build.markdown.highlight.langs` - add a language there if a post needs it.
 
@@ -62,7 +62,7 @@ When adding user-facing text: a fixed label → i18n JSON; a piece of profile/po
 - Component auto-import uses **flat names** with `pathPrefix: false` (`SiteHeader`, not `SiteSiteHeader`). Site chrome lives in `app/components/site/`.
 - shadcn-nuxt owns `app/components/ui/**` with the **`Ui` prefix** (`UiButton`, `UiBadge`). The config deliberately avoids reka-ui interactive primitives (dialog/select/popover) to sidestep an SSR `compileScript` fs issue - prefer plain elements or existing `ui` components over pulling those in.
 - Tailwind **v4**, configured entirely in CSS (`app/assets/css/main.css` via `@tailwindcss/vite`) - there is no `tailwind.config`. Design tokens are `@theme` CSS variables; dark mode is class-based (`.dark` on `<html>`, toggled by `@nuxtjs/color-mode`, cookie `ph-color-mode`).
-- Palette is intentionally restrained: one signal accent `--color-signal` (#2647ff) plus per-`kind` accent colors (`--color-security` red, `--color-protocol` teal, `--color-engineering` violet, `--color-ai` amber). Both light and dark values are defined in `main.css`. Fonts: Space Grotesk (display), Inter (sans), JetBrains Mono (mono), self-hosted via `@nuxt/icon`/`@nuxt/fonts`.
+- Palette and components follow `DESIGN.md`: ochre wall `--color-wall`, cobalt enamel `--color-enamel` (every plate shares the `.plate` template in `main.css`: keyline + rivets), white enamel reading `.panel`, green `--color-shutter-plate`, per-`kind` enamel colours (`--color-security`, `--color-protocol`, `--color-engineering`, `--color-ai`, `--color-note`). Dark mode is the same street at night. Fonts: Big Shoulders (plate lettering; the Google family name, not "Big Shoulders Display", which `@nuxt/fonts` cannot resolve), Be Vietnam Pro (reading), JetBrains Mono (addresses, dates, code), self-hosted via `@nuxt/fonts`.
 - Icons are Iconify (`lucide`, `simple-icons`) bundled locally (`icon.mode: 'svg'`) - the static site never calls the Iconify runtime API. Use `<Icon name="lucide:..." />`.
 - `cn()` in `app/lib/utils.ts` (clsx + tailwind-merge) is the class-merge helper.
 
@@ -75,4 +75,4 @@ When adding user-facing text: a fixed label → i18n JSON; a piece of profile/po
 | Design tokens (palette, fonts, dark mode) | `app/assets/css/main.css` |
 | A blog post | `content/writing/*.md` |
 | Post frontmatter schema | `content.config.ts` |
-| `kind` → accent color mapping | `app/composables/useKind.ts` |
+| `kind` → enamel colour mapping | `app/composables/useKind.ts` |

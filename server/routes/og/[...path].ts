@@ -164,8 +164,18 @@ function signature() {
 }
 
 // --- Cards -----------------------------------------------------------------------------------
+// The role line from the home page ("A | B | C"), set on two lines: first role, then the rest.
+const roles = vi.home.lead.replace(/\{'\|'\}/g, '|').replace(/\u00a0/g, ' ').split('|').map((r) => r.trim())
+function roleLines(fontSize: number) {
+  return h(
+    'div',
+    { flexDirection: 'column', gap: 4, fontSize, fontWeight: 600, lineHeight: 1.3 },
+    h('div', {}, `${roles[0]} |`),
+    h('div', {}, roles.slice(1).join(' | ')),
+  )
+}
+
 function homeCard() {
-  const roles = vi.home.lead.replace(/\{'\|'\}/g, '|').split('|').map((r) => r.trim())
   const houses = projects.filter((p) => p.featured)
   return wall(
     h(
@@ -175,12 +185,7 @@ function homeCard() {
         'div',
         { flexDirection: 'column', gap: 44, width: 660 },
         h('div', { transform: 'rotate(-1deg)' }, streetSign(author.streetName, `${author.nickname} · Hà Nội`, 'vi', 92)),
-        h(
-          'div',
-          { flexDirection: 'column', gap: 4, fontSize: 32, fontWeight: 600, lineHeight: 1.3 },
-          h('div', {}, `${roles[0]} |`),
-          h('div', {}, roles.slice(1).join(' | ')),
-        ),
+        roleLines(32),
       ),
       h(
         'div',
@@ -198,13 +203,13 @@ function homeCard() {
   )
 }
 
-function pageCard(name: string, sub: string, lead: string) {
+function pageCard(name: string, sub: string) {
   return wall(
     h(
       'div',
       { flexGrow: 1, flexDirection: 'column', justifyContent: 'space-between', padding: '64px 80px 56px' },
       h('div', { transform: 'rotate(-1deg)' }, streetSign(name, sub, 'vi', 104)),
-      h('div', { fontSize: 34, fontWeight: 500, lineHeight: 1.38, maxWidth: 980 }, lead),
+      roleLines(38),
       h('div', { justifyContent: 'flex-end' }, signature()),
     ),
   )
@@ -283,9 +288,9 @@ export default defineEventHandler(async (event) => {
 
   let tree: Node
   if (key === 'site') tree = homeCard()
-  else if (key === 'about') tree = pageCard(vi.about.street, `${author.streetName} · ${vi.about.title}`, vi.seo.about)
-  else if (key === 'projects') tree = pageCard(vi.projects.title, `${author.streetName} · aniadev`, vi.seo.projects)
-  else if (key === 'writing') tree = pageCard(vi.writing.title, `${author.streetName} · aniadev`, vi.seo.writing)
+  else if (key === 'about') tree = pageCard(vi.about.street, `${author.streetName} · ${vi.about.title}`)
+  else if (key === 'projects') tree = pageCard(vi.projects.title, `${author.streetName} · aniadev`)
+  else if (key === 'writing') tree = pageCard(vi.writing.title, `${author.streetName} · aniadev`)
   else if (key.startsWith('writing/')) {
     const all = (await queryCollection(event, 'writing').select('path', 'title', 'summary', 'date', 'kind', 'lang', 'readingTime', 'draft').all()) as (Post & { draft?: boolean })[]
     const post = all.find((p) => p.path === `/${key}`)

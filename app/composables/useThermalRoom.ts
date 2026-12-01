@@ -84,6 +84,6 @@ function settled(r: ThermalRoom) {
 
 export function useThermalRoom() {
   return useState<ThermalRoom>('thermal-room', () =>
-    settled({ ac: true, setpoint: 22, fan: 0, heater: false, window: false, temp: ROOM.outdoor, acLoad: 0, acI: 0 }),
+    settled({ ac: true, setpoint: 22, fan: 0, heater: true, window: false, temp: ROOM.outdoor, acLoad: 0, acI: 0 }),
   )
 }

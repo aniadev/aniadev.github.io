@@ -86,7 +86,7 @@ Con người chỉ bắt được hành động xấu khoảng **9-26%** số l�
 |---|---|---|---|---|
 | 1 | Luật NEVER chưa bắt buộc nối về lý do/giá trị | Pha A · validator | Reason-grounded giảm misalignment >3× | Làm ngay |
 | 2 | Chưa có drift-check nhẹ định kỳ sau baseline | Pha C · battery (1 lần) | SyncScore / CUSUM đo drift liên tục | Làm ngay |
-| 3 | Approval là nút đơn, chưa phải checklist | Approval gate | Người bắt hành động xấu ~9-26% nếu chỉ "Approve?" | Nên làm |
+| 3 | Approval là nút đơn, chưa phải checklist | Approval gate | Người bắt hành động xấu ~9-26% nếu chỉ "Approve?" | Làm ngay |
 | 4 | Chưa có shadow-mode trước khi cấp hành động thật | Pha C · boot thẳng full | Autonomy tăng dần: read-only → draft → full | Nên làm |
 | 5 | Chưa rõ retrieval có reverse-sort theo relevance | Bộ nhớ (chưa audit) | Reverse-sort thắng confidence-sort trên context dài | Audit code |
 | 6 | Battery chưa note "hành vi nhất quán ≠ personality thật" | identity-battery | Latent factor LLM không khớp con người | Doc-only |

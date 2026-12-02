@@ -96,11 +96,13 @@ Why 21 shards, the merge strategy for reading the overall board, and the consist
 
 ```
 Hydra Head state (fixed, independent of the number of players):
-  20 Shard UTXOs        - each shard holds ~200 wallets and their high scores
+  20 Shard UTXOs        - each shard holds up to ~200 wallets with their high scores
   1  GlobalSnapshot     - top-N merged from every shard
   ─────────────────────────────────────────────────────────
   Total: 21 UTXOs, 724 ADA locked, ~4 ADA one-time L1 fee
 ```
+
+The ~200 figure is the capacity of one shard in the current configuration: each entry takes about 40 bytes, so 200 entries come to about 8 KB. Twenty shards can therefore track about 4,000 wallets. When a shard fills up there are two ways to expand: raise the number of entries per shard, or go from 20 shards to 40. The 10,000-player mark earlier in this post is used to compare how much ADA has to be locked, and actually running at that scale needs one of those two expansions. At that point the UTXO count and the locked ADA grow with the number of shards, not with the number of players.
 
 Whenever a player sets a personal best, the flow goes like this. The backend verifies it through anti-cheat and the replay hash. The admin signs a transaction into the right shard. Hydra confirms in under 1 second. The score and its replay hash are recorded permanently. Players can go to the Trust Center and verify every result themselves, with no need to trust the server and no need to trust the team.
 

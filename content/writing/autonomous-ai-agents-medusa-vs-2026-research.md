@@ -86,7 +86,7 @@ Humans catch a bad action only about **9-26%** of the time if all there is is a 
 |---|---|---|---|---|
 | 1 | NEVER rules are not yet required to trace back to a reason/value | Phase A · validator | Reason-grounded reduces misalignment >3× | Do now |
 | 2 | No light periodic drift-check after the baseline | Phase C · battery (1 time) | SyncScore / CUSUM measure drift continuously | Do now |
-| 3 | Approval is a single button, not yet a checklist | Approval gate | Humans catch bad actions ~9-26% of the time with only "Approve?" | Should do |
+| 3 | Approval is a single button, not yet a checklist | Approval gate | Humans catch bad actions ~9-26% of the time with only "Approve?" | Do now |
 | 4 | No shadow-mode before granting real actions | Phase C · boots straight to full | Gradual autonomy: read-only → draft → full | Should do |
 | 5 | Unclear whether retrieval reverse-sorts by relevance | Memory (not yet audited) | Reverse-sort beats confidence-sort on long contexts | Audit code |
 | 6 | Battery lacks the note "consistent behavior ≠ real personality" | identity-battery | LLM latent factors do not match humans | Doc-only |

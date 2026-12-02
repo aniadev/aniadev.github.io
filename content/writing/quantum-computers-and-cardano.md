@@ -42,7 +42,7 @@ Bitcoin bets on *immutability*. Cardano bets on *controlled change*. Against a c
 
 This is not an empty promise. Several directions are being developed in parallel, with the deliberate aim of not putting every bet on a single technology.
 
-- **Lattice-based cryptography.** The new gold standard of the post-quantum era. NIST has finalized the FIPS 203/204 standards (the CRYSTALS family), both lattice-based. If ECDSA is like the problem of finding two prime numbers (easy for a quantum machine), then a lattice is like a maze in many dimensions where even a quantum machine has no shortcut yet.
+- **Lattice-based cryptography.** The new gold standard of the post-quantum era. NIST has finalized the FIPS 203/204 standards (the CRYSTALS family), both lattice-based. If the problem behind ECDSA is working backwards from a public key to its private key on an elliptic curve (which Shor's algorithm can do), then a lattice is like a maze in many dimensions where even a quantum machine has no shortcut yet.
 - **Midnight and Nightstream.** Cardano's privacy sidechain, designed to be quantum-resistant from the start. It uses lattice cryptography and can be accelerated with GPUs instead of expensive specialized hardware, which makes it far more practical to deploy.
 - **More than one arrow in the quiver: XMSS and STARKs.** XMSS is a hash-based signature, proven secure against quantum attacks. STARKs (a type of zero-knowledge proof) are naturally quantum-resistant because they do not rely on the brittle ECDSA problem, and they are handy for both privacy and scaling.
 

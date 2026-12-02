@@ -40,7 +40,7 @@ Mỗi lần một người chơi ghi điểm, giao dịch phải tiêu UTXO hi�
 | Một đầu ra | 1 | Thấp |
 | Sharding 21 phân mảnh | 21 song song | Cao hơn ~21× |
 
-Con số 21 gồm 20 shard giữ điểm người chơi và 1 UTXO snapshot toàn cục gộp top-N từ mọi shard. Số UTXO này cố định, không tăng theo số người chơi.
+Con số 21 gồm 20 shard giữ điểm người chơi và 1 UTXO snapshot toàn cục gộp top-N từ mọi shard. Số UTXO này cố định, không tăng theo số người chơi. Mỗi shard có sức chứa giới hạn, khoảng 200 ví ở cấu hình đang chạy, nên khi vượt sức chứa thì phải tăng số mục mỗi shard hoặc thêm shard.
 
 ## Vai trò của Hydra
 

@@ -96,11 +96,13 @@ Vì sao chọn 21 phân mảnh, chiến lược gộp khi đọc bảng tổng, 
 
 ```
 Trạng thái Hydra Head (cố định, không phụ thuộc số người chơi):
-  20 Shard UTXO         - mỗi shard giữ ~200 ví và điểm cao nhất
+  20 Shard UTXO         - mỗi shard chứa tối đa ~200 ví kèm điểm cao nhất
   1  GlobalSnapshot     - top-N gộp từ mọi shard
   ─────────────────────────────────────────────────────────
   Tổng: 21 UTXO, 724 ADA khoá, ~4 ADA phí L1 một lần
 ```
+
+Con số ~200 là sức chứa của một shard ở cấu hình đang chạy: mỗi mục tốn khoảng 40 byte, nên 200 mục vào khoảng 8 KB. Hai mươi shard vì vậy theo dõi được khoảng 4.000 ví. Khi shard đầy thì có hai cách mở rộng: tăng số mục mỗi shard, hoặc tăng số shard từ 20 lên 40. Mốc 10.000 người chơi ở phần trên dùng để so sánh lượng ADA phải khoá, và muốn chạy thật ở mốc đó thì cần một trong hai cách mở rộng này. Khi ấy số UTXO và lượng ADA khoá tăng theo số shard, không tăng theo số người chơi.
 
 Mỗi khi một người chơi lập personal best, luồng xử lý như sau. Backend xác minh qua anti-cheat và replay hash. Admin ký giao dịch vào đúng shard. Hydra xác nhận dưới 1 giây. Điểm số cùng replay hash được ghi vĩnh viễn. Người chơi vào Trust Center tự verify mọi kết quả, không cần tin server, không cần tin đội ngũ.
 

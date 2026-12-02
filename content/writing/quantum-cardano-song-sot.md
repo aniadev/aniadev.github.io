@@ -42,7 +42,7 @@ Bitcoin đặt cược vào *tính bất biến*. Cardano đặt cược vào *k
 
 Đây không phải lời hứa suông. Có những hướng đang được phát triển song song, với chủ đích không đặt hết cược vào một công nghệ.
 
-- **Mật mã dựa trên mạng (lattice-based).** Tiêu chuẩn vàng mới của kỷ nguyên hậu lượng tử. NIST đã hoàn tất các tiêu chuẩn FIPS 203/204 (họ CRYSTALS), đều dựa trên lattice. Nếu ECDSA giống bài toán tìm hai số nguyên tố (dễ với máy lượng tử), thì lattice giống một mê cung nhiều chiều mà ngay cả máy lượng tử cũng chưa có lối tắt.
+- **Mật mã dựa trên mạng (lattice-based).** Tiêu chuẩn vàng mới của kỷ nguyên hậu lượng tử. NIST đã hoàn tất các tiêu chuẩn FIPS 203/204 (họ CRYSTALS), đều dựa trên lattice. Nếu bài toán đứng sau ECDSA là lần ngược từ khoá công khai về khoá bí mật trên đường cong elliptic (việc thuật toán Shor làm được), thì lattice giống một mê cung nhiều chiều mà ngay cả máy lượng tử cũng chưa có lối tắt.
 - **Midnight và Nightstream.** Sidechain bảo mật của Cardano, thiết kế kháng lượng tử từ đầu. Dùng mật mã lattice và có thể tăng tốc bằng GPU thay cho phần cứng chuyên dụng đắt đỏ, nên triển khai thực tế hơn nhiều.
 - **Nhiều mũi tên trong ống: XMSS và STARKs.** XMSS là chữ ký dựa trên hàm băm, đã được chứng minh an toàn trước tấn công lượng tử. STARKs (một loại zero-knowledge proof) kháng lượng tử tự nhiên vì không dựa vào bài toán ECDSA dễ vỡ, và tiện cho cả quyền riêng tư lẫn mở rộng.
 

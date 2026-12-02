@@ -40,7 +40,7 @@ The idea is to split the player space into *N* shards. Each shard is an independ
 | Single output | 1 | Low |
 | Sharding into 21 shards | 21 in parallel | ~21× higher |
 
-The number 21 is made up of 20 shards holding player scores and 1 global snapshot UTXO that merges the top-N from every shard. This UTXO count is fixed and does not grow with the number of players.
+The number 21 is made up of 20 shards holding player scores and 1 global snapshot UTXO that merges the top-N from every shard. This UTXO count is fixed and does not grow with the number of players. Each shard has a limited capacity, about 200 wallets in the current configuration, so going beyond it means raising the number of entries per shard or adding shards.
 
 ## The role of Hydra
 

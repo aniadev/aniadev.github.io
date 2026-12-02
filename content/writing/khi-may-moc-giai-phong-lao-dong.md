@@ -13,7 +13,7 @@ Hãy hình dung một buổi sáng ở tương lai không xa, khi tiếng chuôn
 
 Dưới cánh đồng, những cỗ máy tự hành gieo hạt và thu hoạch trong tĩnh lặng. Trong các nhà xưởng không ánh đèn (*lights-out factories*), cánh tay robot chính xác đến từng micromet vận hành ngày đêm không mỏi mệt. Trên các mạng lưới máy chủ, những mô hình trí tuệ nhân tạo thế hệ mới xử lý hàng tỷ luồng dữ liệu, chẩn đoán bệnh án, thiết kế công trình, tối ưu chuỗi cung ứng toàn cầu và giải mã những bí ẩn sinh học phức tạp chỉ trong tích tắc.
 
-Lao động — thứ gông cùm từng đè nặng lên vai nhân loại suốt hàng vạn năm kể từ cuộc cách mạng nông nghiệp — cuối cùng đã được dỡ bỏ. Viễn cảnh mà con người từng mơ mộng trong những giấc mơ không tưởng (*utopia*) đã trở thành hiện thực: công nghệ, tự động hóa và robotic đã giải phóng hoàn toàn sức lao động của chúng ta khỏi những công việc cơ bắp lặp lại và cả những tác vụ trí tuệ mang tính thao tác.
+Lao động - thứ gông cùm từng đè nặng lên vai nhân loại suốt hàng vạn năm kể từ cuộc cách mạng nông nghiệp - cuối cùng đã được dỡ bỏ. Viễn cảnh mà con người từng mơ mộng trong những giấc mơ không tưởng (*utopia*) đã trở thành hiện thực: công nghệ, tự động hóa và robotic đã giải phóng hoàn toàn sức lao động của chúng ta khỏi những công việc cơ bắp lặp lại và cả những tác vụ trí tuệ mang tính thao tác.
 
 Thế nhưng, chính vào thời khắc chiếc xiềng xích cuối cùng của lao động mưu sinh rơi xuống, một cơn địa chấn hiện sinh khủng khiếp nhất sẽ ập đến: **Chúng ta là ai khi không còn phải làm việc?**
 
@@ -21,7 +21,7 @@ Thế nhưng, chính vào thời khắc chiếc xiềng xích cuối cùng của
 
 ## 1. Nghịch lý của sự giải phóng: Khi con người không còn phải "làm để sống"
 
-Trong suốt chiều dài lịch sử, loài người tự định nghĩa bản thân qua lao động. Chúng ta là *Homo Faber* — sinh vật chế tác, kẻ dùng mồ hôi và bàn tay cải tạo thế giới để sinh tồn. 
+Trong suốt chiều dài lịch sử, loài người tự định nghĩa bản thân qua lao động. Chúng ta là *Homo Faber* - sinh vật chế tác, kẻ dùng mồ hôi và bàn tay cải tạo thế giới để sinh tồn. 
 
 Từ thuở ấu thơ, câu hỏi đầu tiên mà xã hội đặt cho một đứa trẻ luôn là: *"Lớn lên cháu muốn làm nghề gì?"*. Nghề nghiệp trở thành căn cước, là chiếc mỏ neo giữ con người lại với thực tại, là thước đo giá trị xã hội và là lý do cốt lõi để ta thức dậy mỗi ngày. 
 
@@ -30,7 +30,7 @@ Nhưng khi máy móc đã làm thay tất cả, khi cơm ăn, áo mặc và mọ
 > **"Nếu không còn cần phải làm gì để sống, thì ta sống để làm gì?"**
 
 ::callout{type="insight" title="Cái bẫy của chiếc lồng kính hoàn hảo"}
-Nếu không chuẩn bị một điểm tựa tinh thần mới, nhân loại sẽ trượt thẳng vào vực thẳm của chủ nghĩa hư vô (*existential nihilism*) — nơi sự thừa mứa tiện nghi song hành cùng sự tê liệt về ý nghĩa. Con người sẽ thoái hóa thành những sinh vật thụ động trong một chiếc lồng kính rực rỡ, được vỗ béo bằng dopamine nhân tạo và sự nhàn rỗi mục ruỗng.
+Nếu không chuẩn bị một điểm tựa tinh thần mới, nhân loại sẽ trượt thẳng vào vực thẳm của chủ nghĩa hư vô (*existential nihilism*) - nơi sự thừa mứa tiện nghi song hành cùng sự tê liệt về ý nghĩa. Con người sẽ thoái hóa thành những sinh vật thụ động trong một chiếc lồng kính rực rỡ, được vỗ béo bằng dopamine nhân tạo và sự nhàn rỗi mục ruỗng.
 ::
 
 Để vượt qua thảm kịch hiện sinh ấy, nhân loại buộc phải tìm ra một chiếc mỏ neo mới cho sự tồn tại. Và chiếc mỏ neo duy nhất đủ tầm vóc để nâng đỡ linh hồn con người giữa thế giới ý thức này, chính là: **Sự Học**.
@@ -48,11 +48,11 @@ Cho đến khi một hiện tượng kỳ diệu và bí ẩn nhất xuất hi�
 > *"Chúng ta là cách mà vũ trụ tự nhận thức chính nó."*  
 > *(We are a way for the cosmos to know itself.)*
 
-Máy móc, dù sở hữu mạng nơ-ron hàng nghìn tỷ tham số, thuật toán dù tinh vi đến đâu, về bản chất vẫn chỉ là sự mô phỏng (*simulation*). AI có thể quét qua hàng triệu bức tranh để tổng hợp nên một tác phẩm kinh điển, nhưng nó không có **qualia** — không có cảm giác chủ quan, không biết rung động trước một vệt nắng chiều buông xuống hiên nhà, không cảm thấy nỗi đau nghẹn ngào của sự chia ly, hay nỗi kinh ngạc trước một khúc bi ca. Robot có thể đo đạc chính xác nhịp tim và áp suất mạch máu của một bệnh nhân, nhưng nó không bao giờ cảm nhận được nỗi sợ hãi hư vô trước cái chết hay niềm khát khao cháy bỏng được sống tiếp của một sinh linh.
+Máy móc, dù sở hữu mạng nơ-ron hàng nghìn tỷ tham số, thuật toán dù tinh vi đến đâu, về bản chất vẫn chỉ là sự mô phỏng (*simulation*). AI có thể quét qua hàng triệu bức tranh để tổng hợp nên một tác phẩm kinh điển, nhưng nó không có **qualia** - không có cảm giác chủ quan, không biết rung động trước một vệt nắng chiều buông xuống hiên nhà, không cảm thấy nỗi đau nghẹn ngào của sự chia ly, hay nỗi kinh ngạc trước một khúc bi ca. Robot có thể đo đạc chính xác nhịp tim và áp suất mạch máu của một bệnh nhân, nhưng nó không bao giờ cảm nhận được nỗi sợ hãi hư vô trước cái chết hay niềm khát khao cháy bỏng được sống tiếp của một sinh linh.
 
 Ý thức là món quà tối thượng mà tự nhiên ban tặng cho loài người. Nhưng ý thức không phải là một kho chứa tĩnh tại. Một tâm trí ngừng vận động, ngừng hấp thu, ngừng chất vấn thế giới sẽ nhanh chóng tàn lụi trong sự buồn chán và tha hóa. 
 
-Để ngọn lửa ý thức tiếp tục cháy sáng giữa vũ trụ đêm đen, nó cần một nguồn nhiên liệu vĩnh cửu. Nguồn nhiên liệu đó không gì khác ngoài sự nhận thức thế giới — tức là **Sự Học**.
+Để ngọn lửa ý thức tiếp tục cháy sáng giữa vũ trụ đêm đen, nó cần một nguồn nhiên liệu vĩnh cửu. Nguồn nhiên liệu đó không gì khác ngoài sự nhận thức thế giới - tức là **Sự Học**.
 
 ---
 
@@ -102,14 +102,14 @@ Tại sao giữa một thế giới đầy rẫy máy móc siêu việt, sự h�
 ### 1. Mở rộng ranh giới của bản ngã
 Mỗi khi con người học hỏi, mạng lưới nơ-ron trong não bộ tái tổ chức, các synapse hình thành liên kết mới, thế giới quan biến chuyển và ta trở thành một thực thể khác so với chính mình ở giây trước. 
 
-Máy móc lưu trữ dữ liệu bằng cách ghi đè các bit $0$ và $1$ lên bộ nhớ thể rắn — dung lượng dữ liệu tăng lên nhưng cỗ máy hoàn toàn không có sự chuyển hóa về tâm thức. Con người thì khác: mỗi khi chạm vào một tri thức mới, chúng ta trải qua một **cuộc tái sinh vi mô**. 
+Máy móc lưu trữ dữ liệu bằng cách ghi đè các bit $0$ và $1$ lên bộ nhớ thể rắn - dung lượng dữ liệu tăng lên nhưng cỗ máy hoàn toàn không có sự chuyển hóa về tâm thức. Con người thì khác: mỗi khi chạm vào một tri thức mới, chúng ta trải qua một **cuộc tái sinh vi mô**. 
 
 Học là cách con người liên tục tự kiến tạo chính mình, là phương thức duy nhất để kháng cự lại sự xói mòn của thời gian và định luật entropy tinh thần.
 
 ### 2. Khởi nguồn của việc kiến tạo ý nghĩa
 Máy móc siêu thông minh rất giỏi đưa ra câu trả lời tối ưu cho một bài toán đã được xác định biên giới. Nhưng chúng không bao giờ biết tự cất lên câu hỏi từ nỗi trăn trở nội tại. 
 
-AI có thể tính ra quỹ đạo bay tối ưu nhất đến một hành tinh xa xôi, nhưng chỉ có ý thức con người — thông qua sự học hỏi và chiêm nghiệm — mới tự vấn: *"Hành trình đó có ý nghĩa gì đối với sự sống và sự cô đơn của giống loài chúng ta?"*.
+AI có thể tính ra quỹ đạo bay tối ưu nhất đến một hành tinh xa xôi, nhưng chỉ có ý thức con người - thông qua sự học hỏi và chiêm nghiệm - mới tự vấn: *"Hành trình đó có ý nghĩa gì đối với sự sống và sự cô đơn của giống loài chúng ta?"*.
 
 Ý nghĩa không phải là thứ khoáng sản có sẵn ngoài vũ trụ để nhặt lấy; ý nghĩa là thứ sinh ra từ sự tương tác sống động giữa ý thức con người và thực tại khách quan. Thông qua sự học, chúng ta kết nối những mảnh ghép rời rạc của vũ trụ thành một chỉnh thể có trật tự, gán cho nó đạo đức, vẻ đẹp và sự thiêng liêng.
 
@@ -125,9 +125,9 @@ Sự học ở tầng bậc sâu sắc nhất không chỉ là học về giới
 
 ---
 
-## 5. Kỷ nguyên của "Homo Discit" — Con người học tập
+## 5. Kỷ nguyên của "Homo Discit" - Con người học tập
 
-Nếu như quá khứ xa xưa thuộc về *Homo Habilis* (người khéo léo), thời kỳ cận - hiện đại thuộc về *Homo Faber* (người chế tác) và *Homo Sapiens* (người thông thái), thì tương lai khi lao động được giải phóng sẽ là bình minh của **Homo Discit — Người học tập**.
+Nếu như quá khứ xa xưa thuộc về *Homo Habilis* (người khéo léo), thời kỳ cận - hiện đại thuộc về *Homo Faber* (người chế tác) và *Homo Sapiens* (người thông thái), thì tương lai khi lao động được giải phóng sẽ là bình minh của **Homo Discit - Người học tập**.
 
 ```
     Homo Habilis  ──►  Homo Faber / Sapiens  ──►  Homo Discit
@@ -157,7 +157,7 @@ Thiên chức đó chưa bao giờ là biến bản thân thành những chiếc
 
 Thiên chức đó là được đứng thẳng dưới vòm trời đầy sao, mở to đôi mắt với niềm kinh ngạc vô bờ bến, và cất lên câu hỏi muôn đời: **"Tại sao?"**.
 
-Ngày nào con người còn tò mò; ngày nào con người còn thấy mình bé nhỏ trước đại dương bao la của chân lý; và ngày nào con người còn run rẩy vì xúc động khi hiểu thêm một quy luật của tự nhiên hay một nét đẹp của tâm hồn — thì ngày đó loài người vẫn sẽ tiếp tục tồn tại, kiêu hãnh và rực rỡ, như ngọn hải đăng duy nhất thắp sáng màn đêm câm lặng của vũ trụ.
+Ngày nào con người còn tò mò; ngày nào con người còn thấy mình bé nhỏ trước đại dương bao la của chân lý; và ngày nào con người còn run rẩy vì xúc động khi hiểu thêm một quy luật của tự nhiên hay một nét đẹp của tâm hồn - thì ngày đó loài người vẫn sẽ tiếp tục tồn tại, kiêu hãnh và rực rỡ, như ngọn hải đăng duy nhất thắp sáng màn đêm câm lặng của vũ trụ.
 
 ::callout{type="insight" title="Chân lý tối hậu"}
 Sự học, rốt cuộc, không phải là một phương tiện để đi đến đích.  
